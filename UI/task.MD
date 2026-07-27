@@ -1,0 +1,38 @@
+# Tasks - PsychTestHub Homepage Build
+
+- [x] Bootstrap the Next.js application
+  - [x] Run `npx create-next-app` in the root folder with Tailwind, TypeScript, ESLint, App Router, and `src/` directory config.
+  - [x] Copy existing assets (logo, hero cover photo) to `public/` directory.
+- [x] Configure global styles and tokens
+  - [x] Set up color variables and Tailwind config updates in `tailwind.config.ts`.
+  - [x] Update `src/app/globals.css` with the brand colors and typography rules.
+- [x] Create core mock data & translations skeleton
+  - [x] Create `src/data/translations.ts` for English text mappings.
+  - [x] Create `src/data/tests.ts` for featured psychology tests.
+  - [x] Create `src/data/articles.ts` for mock articles.
+- [x] Build reusable UI components
+  - [x] Create `src/components/ui/Button.tsx` (gradient, ghost, standard, icons).
+  - [x] Create `src/components/ui/Card.tsx` (rounded corners, shadows).
+  - [x] Create `src/components/ui/Accordion.tsx` (for FAQ).
+- [x] Build Layout & Navigation
+  - [x] Create `src/components/layout/Navbar.tsx` (Mobile sticky + Lang placeholder, Desktop links + MegaMenu + CTA).
+  - [x] Create `src/components/layout/BottomNav.tsx` (Mobile sticky bottom navigation).
+  - [x] Create `src/components/layout/Footer.tsx` (Links, logo, social elements, prominent medical disclaimer).
+- [x] Build Homepage Section Components
+  - [x] Create `src/components/sections/Hero.tsx` (mobile-first stacked / desktop side-by-side layout, with background image).
+  - [x] Create `src/components/sections/TrustIndicators.tsx` (Free, Scientific, Instant).
+  - [x] Create `src/components/sections/FeaturedTests.tsx` (3 detailed cards with interactive states).
+  - [x] Create `src/components/sections/Categories.tsx` (Personality, Relationships, Mind, Career).
+  - [x] Create `src/components/sections/HowItWorks.tsx` (Mobile vertical / Desktop horizontal flow).
+  - [x] Create `src/components/sections/WhyPsychTestHub.tsx` (Validity, Privacy, Accessibility details).
+  - [x] Create `src/components/sections/Testimonials.tsx` (Community reviews).
+  - [x] Create `src/components/sections/LatestArticles.tsx` (Article previews).
+  - [x] Create `src/components/sections/FAQ.tsx` (FAQ list using Accordion).
+  - [x] Create `src/components/sections/Newsletter.tsx` (Subscription prompt).
+- [x] Assemble & Integrate
+  - [x] Update `src/app/layout.tsx` to wrap pages and apply fonts/global layout.
+  - [x] Update `src/app/page.tsx` to render all section components inside the layouts.
+- [ ] Verification & Polish
+  - [ ] Run `npm run build` to verify compiling.
+  - [ ] Run `npm run lint` to check for formatting or import errors.
+  - [ ] Verify accessibility, contrast, mobile responsiveness, hover effects.

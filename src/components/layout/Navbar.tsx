@@ -1,0 +1,170 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { translations } from "@/data/translations";
+
+export const Navbar: React.FC = () => {
+  const t = translations.en.nav;
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const [lang, setLang] = useState("EN");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const categories = [
+    { name: t.categories.personality, desc: "OCEAN model, traits, behaviors", href: "#", icon: "🧠" },
+    { name: t.categories.relationships, desc: "Attachment style, compatibility", href: "#", icon: "❤️" },
+    { name: t.categories.mindDark, desc: "Dark Triad, screeners, habits", href: "#", icon: "👁️" },
+    { name: t.categories.careerWellness, desc: "Anxiety, career alignment, wellness", href: "#", icon: "💼" },
+  ];
+
+  return (
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-lg shadow-[0_1px_20px_rgba(45,12,87,0.06)] border-b border-gray-100/50"
+          : "bg-white/80 backdrop-blur-md border-b border-gray-100/30"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+        {/* Logo (Left) */}
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
+          <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl overflow-hidden shadow-[0_4px_12px_rgba(45,12,87,0.12)] group-hover:shadow-[0_8px_20px_rgba(45,12,87,0.18)] group-hover:scale-105 transition-all duration-300">
+            <Image
+              src="/logo.jpg"
+              alt="PsychTestHub Logo - Psychology and Self Discovery"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+          <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-brand-purple">
+            PsychTest<span className="text-gradient-teal">Hub</span>
+          </span>
+        </Link>
+
+        {/* Desktop Navigation Links (Center) */}
+        <nav className="hidden md:flex items-center gap-1 lg:gap-1 text-sm lg:text-base font-semibold text-gray-500">
+          <Link href="#" className="px-4 py-2 rounded-full hover:text-brand-purple hover:bg-brand-purple-light/60 transition-all duration-200">
+            {t.home}
+          </Link>
+          
+          {/* MegaMenu Trigger */}
+          <div className="relative group/menu py-2">
+            <button className="flex items-center gap-1.5 px-4 py-2 rounded-full hover:text-brand-purple hover:bg-brand-purple-light/60 transition-all duration-200 focus:outline-none">
+              <span>{t.allTests}</span>
+              <svg className="w-4 h-4 transition-transform duration-300 group-hover/menu:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            {/* MegaMenu Dropdown (Desktop only) */}
+            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[520px] bg-white rounded-3xl shadow-[0_20px_60px_rgba(45,12,87,0.12)] border border-gray-100/80 p-6 opacity-0 translate-y-3 pointer-events-none group-hover/menu:opacity-100 group-hover/menu:translate-y-0 group-hover/menu:pointer-events-auto transition-all duration-300 z-50">
+              <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-gray-400 mb-4 px-2">
+                {t.exploreByCategory}
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {categories.map((cat, idx) => (
+                  <Link
+                    key={idx}
+                    href={cat.href}
+                    className="flex gap-4 p-4 rounded-2xl hover:bg-brand-purple-light transition-all duration-200 group/item text-left"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-xl border border-gray-50 group-hover/item:scale-110 group-hover/item:shadow-md transition-all duration-200">
+                      {cat.icon}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-bold text-gray-800 text-sm group-hover/item:text-brand-purple transition-colors duration-200">
+                        {cat.name}
+                      </div>
+                      <div className="text-xs text-gray-400 font-medium mt-0.5 leading-tight">
+                        {cat.desc}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <Link href="#" className="px-4 py-2 rounded-full hover:text-brand-purple hover:bg-brand-purple-light/60 transition-all duration-200">
+            {t.articles}
+          </Link>
+          <Link href="#" className="px-4 py-2 rounded-full hover:text-brand-purple hover:bg-brand-purple-light/60 transition-all duration-200">
+            {t.about}
+          </Link>
+        </nav>
+
+        {/* Right side controls (Language Switcher + CTA Button) */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Language Switcher */}
+          <div className="relative">
+            <button
+              onClick={() => setIsLangOpen(!isLangOpen)}
+              className="flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-gray-200 hover:border-brand-purple/30 text-xs sm:text-sm font-bold text-gray-600 hover:text-brand-purple hover:bg-brand-purple-light/40 transition-all duration-300 focus:outline-none"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>{lang}</span>
+              <svg className={`w-3 h-3 transition-transform duration-300 ${isLangOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            {/* Language Dropdown */}
+            {isLangOpen && (
+              <div className="absolute right-0 mt-2 w-36 bg-white rounded-2xl shadow-[0_15px_35px_rgba(45,12,87,0.1)] border border-gray-100 py-2 z-50 animate-scale-in origin-top-right">
+                <button
+                  onClick={() => { setLang("EN"); setIsLangOpen(false); }}
+                  className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-brand-purple-light hover:text-brand-purple font-bold transition-colors duration-200 flex items-center justify-between"
+                >
+                  <span>English (EN)</span>
+                  <span className="text-brand-teal">✓</span>
+                </button>
+                <button
+                  onClick={() => { setLang("ES"); setIsLangOpen(false); }}
+                  className="w-full text-left px-4 py-2.5 text-sm text-gray-400 font-bold cursor-not-allowed flex items-center justify-between"
+                  title="Coming Soon"
+                  disabled
+                >
+                  <span>Español</span>
+                  <span className="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full uppercase tracking-wider font-bold">soon</span>
+                </button>
+                <button
+                  onClick={() => { setLang("IT"); setIsLangOpen(false); }}
+                  className="w-full text-left px-4 py-2.5 text-sm text-gray-400 font-bold cursor-not-allowed flex items-center justify-between"
+                  title="Coming Soon"
+                  disabled
+                >
+                  <span>Italiano</span>
+                  <span className="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-full uppercase tracking-wider font-bold">soon</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Desktop Only CTA */}
+          <Link
+            href="#"
+            className="hidden md:inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white gradient-teal-cyan hover:shadow-lg hover:shadow-brand-teal/25 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+            </svg>
+            {t.takeTestNow}
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+};
+export default Navbar;
