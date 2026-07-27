@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { translations } from "@/data/translations";
+import { psychologyTests } from "@/data/tests";
 import { Button } from "@/components/ui/Button";
 
 export const Hero: React.FC = () => {
@@ -16,48 +16,19 @@ export const Hero: React.FC = () => {
     }
   };
 
+  const featuredTest = psychologyTests[0]; // Big Five
+  const popularTests = psychologyTests.slice(1, 8); // Next 7 tests
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-brand-purple-light/30 to-white pt-4 pb-12 sm:pb-16 md:py-20 lg:py-28">
-      {/* Background soft purple accent blur - enhanced for depth */}
-      <div className="absolute top-0 right-0 -z-10 w-[500px] h-[500px] rounded-full bg-brand-purple-light filter blur-[100px] opacity-60 -mr-40 -mt-40 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 -z-10 w-[600px] h-[600px] rounded-full bg-brand-teal-light filter blur-[120px] opacity-40 -ml-40 -mb-40 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -z-10 w-[300px] h-[300px] rounded-full bg-brand-pink-light filter blur-[80px] opacity-20 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+    <section className="relative overflow-hidden -mt-px pt-4 pb-10 sm:pt-5 sm:pb-12 md:pt-8 md:pb-10 lg:pt-10 lg:pb-12">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center">
-          
-          {/* Hero Visual Image: Stacks on TOP on mobile, RIGHT on desktop */}
-          <div className="col-span-1 md:col-span-5 md:order-2 w-full flex justify-center">
-            <div className="relative w-full max-w-[340px] sm:max-w-[400px] md:max-w-none aspect-square rounded-[32px] overflow-hidden shadow-[0_25px_60px_rgba(45,12,87,0.1)] border border-gray-100/80">
-              <Image
-                src="/hero-cover.png"
-                alt="PsychTestHub - Profile silhouette with glowing neural network brain"
-                fill
-                priority
-                className="object-cover hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 768px) 100vw, 40vw"
-              />
-              {/* Floating Badge on Visual */}
-              <div className="absolute bottom-4 left-4 right-4 sm:right-auto glass px-4 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-lg shadow-brand-purple/5">
-                <div className="w-8 h-8 rounded-full gradient-teal-cyan flex items-center justify-center">
-                  <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                    <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
-                  </svg>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-bold text-gray-800 leading-tight">Start instantly.</span>
-                  <span className="text-[10px] font-semibold text-gray-400 leading-tight">No signup, no emails.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Hero Content: Stacks UNDER visual on mobile, LEFT on desktop */}
-          <div className="col-span-1 md:col-span-7 md:order-1 flex flex-col items-start text-left gap-5 md:pr-4 lg:pr-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-[1]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+          {/* Left Content */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left gap-4 sm:gap-5">
             
             {/* Social Proof Badge */}
-            <div className="inline-flex items-center gap-2.5 bg-white border border-brand-purple/10 px-4 py-2 rounded-full shadow-sm animate-fade-in">
-              {/* Simulated avatar group with overlapping circles */}
+            <div className="inline-flex items-center gap-2.5 bg-white/10 border border-white/10 px-4 py-2 rounded-full shadow-sm animate-fade-in backdrop-blur-sm">
               <div className="flex -space-x-2">
                 <div className="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white shadow-sm">M</div>
                 <div className="w-6 h-6 rounded-full bg-gradient-to-br from-teal-400 to-cyan-500 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white shadow-sm">S</div>
@@ -65,13 +36,13 @@ export const Hero: React.FC = () => {
                 <div className="w-6 h-6 rounded-full bg-gradient-to-br from-orange-400 to-amber-500 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white shadow-sm">K</div>
               </div>
               <span className="text-xs sm:text-sm font-bold text-brand-purple">
-                <span className="text-brand-teal">500K+</span> {t.badge}
+                <span className="text-brand-cyan">500K+</span> {t.badge}
               </span>
             </div>
 
-            {/* Title - Enhanced typography hierarchy */}
+            {/* Title */}
             <div className="flex flex-col gap-2">
-              <h1 className="text-[2.5rem] sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-brand-purple leading-[1.1]">
+              <h1 className="text-[2.25rem] sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-white leading-[1.1]">
                 {t.title.split(" ").map((word, i, arr) => 
                   i === arr.length - 2 ? (
                     <React.Fragment key={i}>
@@ -87,7 +58,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg lg:text-xl text-gray-500 font-medium leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg lg:text-xl text-[#94A3B8] font-medium leading-relaxed">
               {t.subtitle}
             </p>
 
@@ -97,44 +68,186 @@ export const Hero: React.FC = () => {
               variant="primary"
               size="lg"
               icon="lightning"
-              className="w-full sm:w-auto shadow-lg shadow-brand-teal/15 hover:shadow-xl hover:shadow-brand-teal/25"
+              className="w-full sm:w-auto shadow-lg shadow-brand-purple/25 hover:shadow-xl hover:shadow-brand-purple/40"
             >
               {t.cta}
             </Button>
 
-            {/* Core Badges Row - Enhanced with icons matching mockup */}
-            <div className="grid grid-cols-3 gap-4 w-full border-t border-gray-100 pt-6 mt-2">
-              <div className="flex flex-col items-start gap-2 p-2.5 rounded-2xl hover:bg-brand-purple-light/30 transition-colors duration-200">
-                <div className="w-8 h-8 rounded-xl bg-brand-teal-light flex items-center justify-center">
-                  <svg className="w-4 h-4 text-brand-teal" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            {/* Core Badges Row */}
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 w-full border-t border-white/10 pt-6 sm:pt-8">
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-brand-cyan" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">{t.features.free}</span>
-                <span className="text-[10px] text-gray-400 font-medium leading-tight">No paywalls, ever</span>
+                <div className="flex flex-col gap-1">
+                  <span className="text-xs font-bold text-white uppercase tracking-wider">{t.features.free}</span>
+                  <span className="text-[10px] text-[#94A3B8] font-medium leading-tight">No paywalls, ever</span>
+                </div>
               </div>
-              <div className="flex flex-col items-start gap-2 p-2.5 rounded-2xl hover:bg-brand-purple-light/30 transition-colors duration-200">
-                <div className="w-8 h-8 rounded-xl bg-brand-purple-light flex items-center justify-center">
-                  <svg className="w-4 h-4 text-brand-purple" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-brand-purple" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                   </svg>
                 </div>
-                <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">{t.features.scientific}</span>
-                <span className="text-[10px] text-gray-400 font-medium leading-tight">Gold-standard models</span>
+                <div className="flex flex-col gap-1">
+                  <span className="text-xs font-bold text-white uppercase tracking-wider">{t.features.scientific}</span>
+                  <span className="text-[10px] text-[#94A3B8] font-medium leading-tight">Gold-standard models</span>
+                </div>
               </div>
-              <div className="flex flex-col items-start gap-2 p-2.5 rounded-2xl hover:bg-brand-purple-light/30 transition-colors duration-200">
-                <div className="w-8 h-8 rounded-xl bg-brand-orange-light flex items-center justify-center">
-                  <svg className="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <div className="flex flex-col items-center text-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-brand-amber" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                 </div>
-                <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">{t.features.instant}</span>
-                <span className="text-[10px] text-gray-400 font-medium leading-tight">No signup required</span>
+                <div className="flex flex-col gap-1">
+                  <span className="text-xs font-bold text-white uppercase tracking-wider">{t.features.instant}</span>
+                  <span className="text-[10px] text-[#94A3B8] font-medium leading-tight">No signup required</span>
+                </div>
               </div>
             </div>
 
           </div>
 
+          {/* Right Content - Desktop: Featured Preview Card, Mobile: Compact Cards */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            
+            {/* Desktop: Featured Test Preview Card */}
+            <div className="hidden lg:block card-dark p-6 relative overflow-hidden group hover:border-brand-purple/30 transition-all duration-300">
+              {/* Top gradient accent */}
+              <div className="absolute top-0 left-0 right-0 h-1 gradient-primary" />
+              
+              {/* Card Content */}
+              <div className="flex flex-col gap-4">
+                {/* Header */}
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-4xl">{featuredTest.icon || "🧠"}</span>
+                    <div>
+                      <h3 className="text-lg font-extrabold text-white leading-tight">
+                        {featuredTest.title}
+                      </h3>
+                      <div className="flex items-center gap-1 mt-1">
+                        <div className="flex gap-0.5">
+                          {[1,2,3,4,5].map((star) => (
+                            <svg key={star} className="w-3.5 h-3.5 text-brand-amber" fill="currentColor" viewBox="0 0 20 20">
+                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                          ))}
+                        </div>
+                        <span className="text-[10px] font-bold text-brand-amber ml-1">Most Popular</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <p className="text-sm text-[#CBD5E1] font-medium leading-relaxed">
+                  {featuredTest.description}
+                </p>
+
+                {/* Meta */}
+                <div className="flex items-center gap-4 text-xs font-bold text-[#94A3B8]">
+                  <div className="flex items-center gap-1.5">
+                    <svg className="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>{featuredTest.durationMinutes} min</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <svg className="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    <span>{featuredTest.questionCount} Questions</span>
+                  </div>
+                </div>
+
+                {/* CTA */}
+                <Button
+                  onClick={scrollToTests}
+                  variant="primary"
+                  size="md"
+                  className="w-full mt-2"
+                >
+                  Start Free Test
+                </Button>
+              </div>
+
+              {/* Popular Tests Chips */}
+              <div className="mt-6 pt-5 border-t border-white/10">
+                <p className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-wider mb-3">
+                  Popular Tests
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {popularTests.map((test) => (
+                    <a
+                      key={test.id}
+                        href={`#${test.slug}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-brand-purple/30 hover:bg-white/10 transition-all duration-200 text-xs font-bold text-[#CBD5E1] hover:text-white"
+                      >
+                        <span>{test.icon || "📝"}</span>
+                        <span>{test.title.replace(" Test", "").replace(" Assessment", "")}</span>
+                      </a>
+                    ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile: Compact Test Cards */}
+            <div className="lg:hidden flex flex-col gap-3">
+              {/* Featured Test Card */}
+              <div className="card-dark p-4 relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 gradient-primary" />
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{featuredTest.icon || "🧠"}</span>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-base font-extrabold text-white leading-tight">
+                      {featuredTest.title}
+                    </h3>
+                    <div className="flex items-center gap-2 mt-1 text-xs font-bold text-[#94A3B8]">
+                      <span>{featuredTest.durationMinutes} min</span>
+                      <span>•</span>
+                      <span>{featuredTest.questionCount} Questions</span>
+                    </div>
+                  </div>
+                  <Button
+                    onClick={scrollToTests}
+                    variant="primary"
+                    size="sm"
+                    className="flex-shrink-0"
+                  >
+                    Start →
+                  </Button>
+                </div>
+              </div>
+
+              {/* Quick Test Cards */}
+              {popularTests.slice(0, 5).map((test) => (
+                <div
+                  key={test.id}
+                  className="card-dark p-4 flex items-center gap-3 hover:border-brand-purple/30 transition-all duration-200 cursor-pointer"
+                  onClick={() => document.getElementById(test.slug)?.scrollIntoView({ behavior: "smooth" })}
+                >
+                  <span className="text-2xl">{test.icon || "📝"}</span>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-sm font-bold text-white">
+                      {test.title.replace(" Test", "").replace(" Assessment", "")}
+                    </h3>
+                    <p className="text-xs text-[#94A3B8] mt-0.5">
+                      {test.durationMinutes} min
+                    </p>
+                  </div>
+                  <svg className="w-5 h-5 text-brand-cyan flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              ))}
+            </div>
+
+          </div>
         </div>
       </div>
     </section>

@@ -6,30 +6,30 @@ export const HowItWorks: React.FC = () => {
   const t = translations.en.howItWorks;
 
   const stepNumberColors = [
-    "gradient-teal-cyan",
-    "gradient-purple-accent",
-    "gradient-pink-warm",
+    "bg-gradient-to-br from-brand-cyan to-brand-blue",
+    "bg-gradient-to-br from-brand-purple to-brand-purple-dark",
+    "bg-gradient-to-br from-brand-pink to-brand-pink-dark",
   ];
 
   const stepIconColors = [
-    "text-brand-teal bg-brand-teal-light",
+    "text-brand-cyan bg-brand-cyan-light",
     "text-brand-purple bg-brand-purple-light",
     "text-brand-pink bg-brand-pink-light",
   ];
 
   return (
-    <section className="w-full py-16 sm:py-20 bg-gradient-to-b from-brand-purple-light/20 to-white relative overflow-hidden">
+    <section className="w-full py-16 sm:py-20 bg-[#0F172A] relative overflow-hidden">
       {/* Background decorative elements */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-brand-teal-light/30 filter blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-brand-cyan/10 filter blur-[100px] pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Content */}
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 flex flex-col gap-4">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-purple tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             {t.title}
           </h2>
-          <p className="text-base sm:text-lg text-gray-500 font-medium leading-relaxed">
+          <p className="text-base sm:text-lg text-[#94A3B8] font-medium leading-relaxed">
             {t.subtitle}
           </p>
         </div>
@@ -38,14 +38,14 @@ export const HowItWorks: React.FC = () => {
         <div className="relative">
           
           {/* Connector Line for Desktop */}
-          <div className="hidden md:block absolute top-10 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-brand-teal/20 via-brand-purple/20 to-brand-pink/20 -translate-y-8 z-0 pointer-events-none" />
+          <div className="hidden md:block absolute top-10 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-brand-cyan/30 via-brand-purple/30 to-brand-pink/30 -translate-y-8 z-0 pointer-events-none" />
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 relative z-10">
             {t.steps.map((step, idx) => (
               <Card
                 key={idx}
                 padding="lg"
-                className="flex flex-col items-center text-center bg-white border border-gray-100/80 shadow-[0_8px_30px_rgb(0,0,0,0.02)] relative group hover:shadow-[0_20px_50px_rgba(45,12,87,0.06)] hover:border-brand-purple/10 transition-all duration-500"
+                className="card-dark flex flex-col items-center text-center relative group hover:border-brand-purple/30 transition-all duration-500"
               >
                 {/* Step Circle with gradient */}
                 <div className={`w-16 h-16 rounded-full ${stepNumberColors[idx]} text-white flex items-center justify-center font-extrabold text-xl shadow-lg group-hover:scale-110 group-hover:shadow-xl transition-all duration-500 -translate-y-2`}>
@@ -54,10 +54,10 @@ export const HowItWorks: React.FC = () => {
 
                 {/* Step Content */}
                 <div className="mt-6 flex flex-col gap-3">
-                  <h3 className="text-lg sm:text-xl font-extrabold text-brand-purple leading-tight group-hover:text-brand-purple-accent transition-colors duration-200">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-white leading-tight group-hover:text-brand-purple transition-colors duration-200">
                     {step.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-gray-500 font-medium leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#94A3B8] font-medium leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
@@ -81,7 +81,7 @@ export const HowItWorks: React.FC = () => {
 
                 {/* Desktop Small Arrow indicator */}
                 {idx < 2 && (
-                  <div className="hidden md:flex absolute top-10 -right-6 lg:-right-7 w-8 h-8 rounded-full bg-white border border-gray-100 items-center justify-center shadow-sm translate-y-0 text-sm font-bold text-gray-300 group-hover:text-brand-teal group-hover:border-brand-teal/30 transition-all duration-300 translate-x-0 z-20">
+                  <div className="hidden md:flex absolute top-10 -right-6 lg:-right-7 w-8 h-8 rounded-full bg-white border border-white/10 items-center justify-center shadow-sm translate-y-0 text-sm font-bold text-white/40 group-hover:text-brand-cyan group-hover:border-brand-cyan/30 transition-all duration-300 translate-x-0 z-20">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>

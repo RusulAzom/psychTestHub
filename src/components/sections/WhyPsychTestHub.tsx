@@ -27,15 +27,15 @@ export const WhyPsychTestHub: React.FC = () => {
   ];
 
   return (
-    <section className="w-full py-16 sm:py-20 bg-gray-50/70 border-y border-gray-100/80">
+    <section className="w-full py-16 sm:py-20 bg-[#0F172A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Content */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 flex flex-col gap-4">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-purple tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             {t.title}
           </h2>
-          <p className="text-base sm:text-lg text-gray-500 font-medium leading-relaxed">
+          <p className="text-base sm:text-lg text-[#94A3B8] font-medium leading-relaxed">
             {t.subtitle}
           </p>
         </div>
@@ -46,26 +46,26 @@ export const WhyPsychTestHub: React.FC = () => {
             <Card
               key={idx}
               padding="lg"
-              className={`bg-white shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-gray-100/80 rounded-3xl text-left hover:shadow-[0_20px_40px_rgba(45,12,87,0.06)] transition-all duration-300 group relative overflow-hidden`}
+              className={`card-dark text-left transition-all duration-300 group relative overflow-hidden rounded-[24px]`}
             >
               {/* Top colored accent */}
               <div className={`absolute top-0 left-0 right-0 h-1.5 ${features[idx].gradient}`} />
               
               {/* Feature Icon with colored background */}
-              <div className={`w-14 h-14 rounded-2xl ${features[idx].iconBg} flex items-center justify-center text-2xl border border-white/50 group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`w-14 h-14 rounded-2xl ${features[idx].iconBg} flex items-center justify-center text-2xl border border-white/10 group-hover:scale-110 transition-transform duration-300`}>
                 {features[idx].icon}
               </div>
 
               {/* Title & Description */}
-              <h3 className="text-xl font-extrabold text-brand-purple mt-6 leading-snug">
+              <h3 className="text-xl font-extrabold text-white mt-6 leading-snug">
                 {point.title}
               </h3>
-              <p className="text-sm sm:text-base text-gray-500 font-medium leading-relaxed mt-3">
+              <p className="text-sm sm:text-base text-[#94A3B8] font-medium leading-relaxed mt-3">
                 {point.desc}
               </p>
 
               {/* Bottom indicator */}
-              <div className={`mt-6 pt-4 border-t border-gray-50 flex items-center gap-1.5 text-xs font-bold text-gray-300 group-hover:${features[idx].iconBg.split(" ")[1]} transition-all duration-300`}>
+              <div className={`mt-6 pt-4 border-t border-white/10 flex items-center gap-1.5 text-xs font-bold text-[#94A3B8] group-hover:text-brand-purple transition-all duration-300`}>
                 <span>Learn more</span>
                 <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
               </div>

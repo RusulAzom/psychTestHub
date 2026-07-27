@@ -14,7 +14,7 @@ export const Button: React.FC<ButtonProps> = ({
   className = "",
   ...props
 }) => {
-  const baseStyles = "inline-flex items-center justify-center font-bold rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-teal active:scale-[0.97] disabled:opacity-65 disabled:pointer-events-none";
+  const baseStyles = "inline-flex items-center justify-center font-bold rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-cyan active:scale-[0.97] disabled:opacity-65 disabled:pointer-events-none";
   
   const sizeStyles = {
     sm: "px-5 py-2.5 text-sm gap-1.5",
@@ -23,10 +23,10 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: "text-white gradient-teal-cyan hover:shadow-lg hover:shadow-brand-teal/20 border-0 relative overflow-hidden after:absolute after:inset-0 after:bg-white/10 after:opacity-0 hover:after:opacity-100 hover:scale-[1.02]",
-    secondary: "bg-white text-brand-purple border-2 border-brand-purple/15 hover:border-brand-purple hover:bg-brand-purple-light hover:shadow-md",
-    ghost: "bg-transparent text-gray-700 hover:text-brand-purple hover:bg-brand-purple-light/60",
-    link: "bg-transparent text-brand-teal hover:text-brand-teal-dark underline underline-offset-2 p-0 focus:ring-0 focus:ring-offset-0",
+    primary: "text-white gradient-primary hover:shadow-lg hover:shadow-brand-purple/25 border-0 relative overflow-hidden after:absolute after:inset-0 after:bg-white/10 after:opacity-0 hover:after:opacity-100 hover:scale-[1.02]",
+    secondary: "bg-white/5 text-white border border-white/10 hover:border-brand-purple/30 hover:bg-white/10 hover:shadow-md backdrop-blur-sm",
+    ghost: "bg-transparent text-white hover:text-brand-purple hover:bg-white/5 border border-transparent hover:border-brand-purple/20",
+    link: "bg-transparent text-brand-cyan hover:text-brand-cyan-dark underline underline-offset-2 p-0 focus:ring-0 focus:ring-offset-0",
   };
 
   const renderIcon = () => {

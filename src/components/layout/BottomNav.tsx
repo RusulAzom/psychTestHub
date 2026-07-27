@@ -32,7 +32,7 @@ export const BottomNav: React.FC = () => {
   ];
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-gray-200/80 shadow-[0_-5px_25px_rgba(45,12,87,0.04)] px-4 py-1.5 flex items-center justify-around h-[68px] safe-bottom">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#070B16]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_-5px_25px_rgba(0,0,0,0.3)] px-4 py-1.5 flex items-center justify-around h-[68px] safe-bottom">
       {navItems.map((item) => {
         const isActive = activeTab === item.id;
         return (
@@ -53,13 +53,13 @@ export const BottomNav: React.FC = () => {
             </div>
             
             {/* Label */}
-            <span className={`text-[10px] font-bold mt-0.5 tracking-wide transition-all duration-200 ${isActive ? "text-brand-purple" : "text-gray-400"}`}>
+            <span className={`text-[10px] font-bold mt-0.5 tracking-wide transition-all duration-200 ${isActive ? "text-brand-cyan" : "text-[#94A3B8]"}`}>
               {item.label}
             </span>
 
             {/* Glow effect on active */}
             {isActive && (
-              <div className="absolute inset-0 m-auto w-14 h-10 rounded-xl bg-brand-purple-light/50 -z-10 animate-fade-in" />
+              <div className="absolute inset-0 m-auto w-14 h-10 rounded-xl bg-brand-purple/20 -z-10 animate-fade-in" />
             )}
           </Link>
         );

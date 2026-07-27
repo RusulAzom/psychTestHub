@@ -49,15 +49,15 @@ export const Categories: React.FC = () => {
   ];
 
   return (
-    <section className="w-full py-16 sm:py-20 bg-white border-y border-gray-100/50">
+    <section className="w-full py-16 sm:py-20 bg-[#0F172A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Content */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 flex flex-col gap-4">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-purple tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             {t.title}
           </h2>
-          <p className="text-base sm:text-lg text-gray-500 font-medium leading-relaxed">
+          <p className="text-base sm:text-lg text-[#94A3B8] font-medium leading-relaxed">
             {t.subtitle}
           </p>
         </div>
@@ -69,21 +69,21 @@ export const Categories: React.FC = () => {
               key={idx}
               hoverable
               padding="lg"
-              className={`flex flex-col text-left cursor-pointer border border-gray-200/30 ${item.gradient} ${item.borderHover} transition-all duration-300 group relative overflow-hidden`}
+              className={`card-dark flex flex-col text-left cursor-pointer transition-all duration-300 group relative overflow-hidden rounded-[24px]`}
             >
               {/* Decorative gradient blob */}
-              <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/40 filter blur-2xl pointer-events-none" />
+              <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/5 filter blur-2xl pointer-events-none" />
               
-              {/* Category Icon with colored background */}
-              <div className={`w-14 h-14 rounded-2xl ${item.iconBg} flex items-center justify-center text-2xl border border-white/50 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm`}>
-                {item.icon}
+              {/* Category Icon */}
+              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">
+                <span className="text-3xl">{item.icon}</span>
               </div>
 
               {/* Title & Desc */}
-              <h3 className={`text-xl sm:text-2xl font-extrabold ${item.textColor} mt-6 leading-tight`}>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-6 leading-tight">
                 {item.title}
               </h3>
-              <p className="text-sm text-gray-500 font-medium leading-relaxed mt-3 flex-grow">
+              <p className="text-sm text-[#CBD5E1] font-medium leading-relaxed mt-3 flex-grow">
                 {item.desc}
               </p>
 

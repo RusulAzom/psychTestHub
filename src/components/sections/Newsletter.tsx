@@ -22,15 +22,15 @@ export const Newsletter: React.FC = () => {
   };
 
   return (
-    <section className="w-full py-16 sm:py-20 bg-white">
+    <section className="w-full py-16 sm:py-20 bg-[#0F172A]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Newsletter Gradient Box */}
-        <div className="gradient-purple-teal rounded-[32px] px-6 py-12 sm:p-16 text-center text-white relative overflow-hidden shadow-[0_20px_50px_rgba(45,12,87,0.15)] flex flex-col items-center gap-6 z-10">
+        <div className="gradient-purple-teal rounded-[32px] px-6 py-12 sm:p-16 text-center text-white relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.35)] flex flex-col items-center gap-6 z-10">
           
           {/* Background overlay circles for aesthetics */}
           <div className="absolute top-0 right-0 -z-10 w-96 h-96 rounded-full bg-white/5 filter blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -z-10 w-96 h-96 rounded-full bg-black/5 filter blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 -z-10 w-96 h-96 rounded-full bg-white/5 filter blur-3xl pointer-events-none" />
 
           {/* Heading Icon */}
           <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center text-3xl shadow-inner border border-white/10">
@@ -61,13 +61,13 @@ export const Newsletter: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={status === "loading"}
-                className="flex-grow px-6 py-3.5 rounded-full bg-white text-gray-800 font-semibold placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-teal text-sm sm:text-base disabled:opacity-65"
+                className="flex-grow px-6 py-3.5 rounded-full bg-white text-gray-800 font-semibold placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-cyan text-sm sm:text-base disabled:opacity-65"
               />
               <Button
                 type="submit"
                 variant="primary"
                 disabled={status === "loading"}
-                className="bg-brand-purple hover:bg-brand-purple-dark text-white rounded-full px-8 py-3.5 shadow-md flex-shrink-0"
+                className="flex-shrink-0"
               >
                 {status === "loading" ? "Subscribing..." : t.btn}
               </Button>

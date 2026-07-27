@@ -40,7 +40,7 @@ export const Card: React.FC<CardProps> = ({
 
   return (
     <div
-      className={`bg-white rounded-3xl ${paddings[padding]} ${shadows[shadow]} ${borderClass} ${hoverClass} ${className}`}
+      className={`card-dark ${paddings[padding]} ${hoverClass} ${className}`}
       {...props}
     >
       {children}
