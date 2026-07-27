@@ -1,6 +1,6 @@
 import React from "react";
 import { translations } from "@/data/translations";
-import { psychologyTests, type PsychologyTest } from "@/data/tests";
+import { psychologyTests } from "@/data/tests";
 import { Card } from "@/components/ui/Card";
 import Link from "next/link";
 
