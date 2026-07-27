@@ -26,7 +26,7 @@ export const Newsletter: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Newsletter Gradient Box */}
-        <div className="gradient-purple-teal rounded-[32px] px-6 py-12 sm:p-16 text-center text-white relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.35)] flex flex-col items-center gap-6 z-10">
+        <div className="gradient-pink-teal rounded-[32px] px-6 py-12 sm:p-16 text-center text-white relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.35)] flex flex-col items-center gap-6 z-10">
           
           {/* Background overlay circles for aesthetics */}
           <div className="absolute top-0 right-0 -z-10 w-96 h-96 rounded-full bg-white/5 filter blur-3xl pointer-events-none" />

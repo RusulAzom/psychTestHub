@@ -76,7 +76,7 @@ export const Testimonials: React.FC = () => {
                   </div>
                   
                   {/* Badge representing test taken */}
-                  <div className={`inline-block text-[9px] font-bold px-2 py-0.5 rounded-full mt-1.5 border ${testCategoryColors[idx % testCategoryColors.length]}`}>
+                  <div className={`inline-block text-[9px] font-bold px-2 py-0.5 rounded-full mt-1.5 border text-brand-purple`}>
                     Took: {item.testTaken}
                   </div>
                 </div>

@@ -32,7 +32,7 @@ export const TrustIndicators: React.FC = () => {
               key={idx}
               className="bg-white/5 px-4 py-3 rounded-2xl border border-white/10 flex flex-col items-center md:items-start text-center md:text-left shadow-sm hover:border-brand-purple/30 hover:shadow-[0_10px_25px_rgba(139,92,246,0.1)] transition-all duration-300 group cursor-default"
             >
-              <span className="text-[10px] font-bold text-brand-cyan group-hover:text-brand-cyan-dark transition-colors uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-brand-purple group-hover:text-brand-cyan-dark transition-colors uppercase tracking-wider">
                 {ref.label}
               </span>
               <span className="text-[11px] font-bold text-white mt-0.5">

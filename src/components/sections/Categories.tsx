@@ -72,7 +72,7 @@ export const Categories: React.FC = () => {
               className={`card-dark flex flex-col text-left cursor-pointer transition-all duration-300 group relative overflow-hidden rounded-[24px]`}
             >
               {/* Decorative gradient blob */}
-              <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/5 filter blur-2xl pointer-events-none" />
+              <div className="absolute -top-10 -right-10 w-32 h-auto rounded-full bg-white/5 filter blur-2xl pointer-events-none" />
               
               {/* Category Icon */}
               <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">

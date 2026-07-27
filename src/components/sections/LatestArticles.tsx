@@ -33,7 +33,7 @@ export const LatestArticles: React.FC = () => {
             </p>
           </div>
           
-          <Link href="#" className="inline-flex items-center gap-1 text-sm font-bold text-brand-cyan hover:text-brand-cyan-dark hover:underline transition-all">
+          <Link href="#" className="inline-flex items-center gap-1 text-sm font-bold text-brand-purple hover:text-brand-pink-dark hover:underline transition-all">
             <span>View All Articles</span>
             <span>→</span>
           </Link>
@@ -50,7 +50,7 @@ export const LatestArticles: React.FC = () => {
             >
               {/* Category Badge & Meta */}
               <div className="flex items-center justify-between w-full mb-5">
-                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getCategoryColor(article.category)}`}>
+                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border text-brand-pink`}>
                   {article.category}
                 </span>
                 <span className="text-[11px] font-bold text-[#94A3B8]">
@@ -79,7 +79,7 @@ export const LatestArticles: React.FC = () => {
                   </div>
                 </div>
                 
-                <Link href="#" className="inline-flex items-center text-xs font-bold text-brand-cyan group-hover/card:text-brand-cyan-dark group-hover/card:underline transition-colors gap-0.5">
+                <Link href="#" className="inline-flex items-center text-xs font-bold text-brand-purple group-hover/card:text-brand-purple-dark group-hover/card:underline transition-colors gap-0.5">
                   <span>{t.readMore}</span>
                   <span>→</span>
                 </Link>

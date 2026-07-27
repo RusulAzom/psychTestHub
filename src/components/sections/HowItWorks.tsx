@@ -6,13 +6,13 @@ export const HowItWorks: React.FC = () => {
   const t = translations.en.howItWorks;
 
   const stepNumberColors = [
-    "bg-gradient-to-br from-brand-cyan to-brand-blue",
+    "bg-gradient-to-br from-brand-pink to-brand-purple",
     "bg-gradient-to-br from-brand-purple to-brand-purple-dark",
     "bg-gradient-to-br from-brand-pink to-brand-pink-dark",
   ];
 
   const stepIconColors = [
-    "text-brand-cyan bg-brand-cyan-light",
+    "text-brand-pink bg-brand-pink-light",
     "text-brand-purple bg-brand-purple-light",
     "text-brand-pink bg-brand-pink-light",
   ];
