@@ -10,10 +10,7 @@ export const Hero: React.FC = () => {
 
   const scrollToTests = (e: React.MouseEvent) => {
     e.preventDefault();
-    const element = document.getElementById("featured-tests");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    window.location.href = "/test/big-five";
   };
 
   const featuredTest = psychologyTests[0]; // Big Five

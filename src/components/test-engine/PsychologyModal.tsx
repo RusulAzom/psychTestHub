@@ -9,11 +9,11 @@ import bigFiveData from "@/data/test-definitions/big-five-ipip-50.json";
 type TestState = "intro" | "active" | "results";
 
 const LIKERT_OPTIONS = [
-  { value: 1, labelEN: "Strongly Disagree", labelES: "Totalmente en desacuerdo", labelIT: "Fortemente in disaccordo", color: "bg-rose-500/10 border-rose-500/30 text-rose-300 hover:border-rose-400 hover:bg-rose-500/20" },
-  { value: 2, labelEN: "Disagree", labelES: "En desacuerdo", labelIT: "In disaccordo", color: "bg-orange-500/10 border-orange-500/30 text-orange-300 hover:border-orange-400 hover:bg-orange-500/20" },
-  { value: 3, labelEN: "Neutral", labelES: "Neutral", labelIT: "Neutro", color: "bg-amber-500/10 border-amber-500/30 text-amber-300 hover:border-amber-400 hover:bg-amber-500/20" },
-  { value: 4, labelEN: "Agree", labelES: "De acuerdo", labelIT: "D'accordo", color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:border-emerald-400 hover:bg-emerald-500/20" },
-  { value: 5, labelEN: "Strongly Agree", labelES: "Totalmente de acuerdo", labelIT: "Fortemente d'accordo", color: "bg-teal-500/10 border-teal-500/30 text-teal-300 hover:border-teal-400 hover:bg-teal-500/20" },
+  { value: 1, emoji: "😠", labelEN: "Strongly Disagree", labelES: "Totalmente en desacuerdo", labelIT: "Fortemente in disaccordo", color: "bg-rose-500/10 border-rose-500/40 text-rose-300 hover:border-rose-400 hover:bg-rose-500/20" },
+  { value: 2, emoji: "😕", labelEN: "Disagree", labelES: "En desacuerdo", labelIT: "In disaccordo", color: "bg-orange-500/10 border-orange-500/40 text-orange-300 hover:border-orange-400 hover:bg-orange-500/20" },
+  { value: 3, emoji: "🤔", labelEN: "Neutral", labelES: "Neutral", labelIT: "Neutro", color: "bg-amber-500/10 border-amber-500/40 text-amber-300 hover:border-amber-400 hover:bg-amber-500/20" },
+  { value: 4, emoji: "🙂", labelEN: "Agree", labelES: "De acuerdo", labelIT: "D'accordo", color: "bg-emerald-500/10 border-emerald-500/40 text-emerald-300 hover:border-emerald-400 hover:bg-emerald-500/20" },
+  { value: 5, emoji: "🤩", labelEN: "Strongly Agree", labelES: "Totalmente de acuerdo", labelIT: "Fortemente d'accordo", color: "bg-teal-500/10 border-teal-500/40 text-teal-300 hover:border-teal-400 hover:bg-teal-500/20" },
 ];
 
 const TRAIT_COLORS: Record<string, string> = {
@@ -32,6 +32,34 @@ const TRAIT_LABELS: Record<string, { en: string; es: string; it: string }> = {
   N: { en: "Neuroticism", es: "Neuroticismo", it: "Nevroticismo" },
 };
 
+const AI_RECOMMENDATIONS: Record<string, { en: string; es: string; it: string }> = {
+  O: {
+    en: "Your high openness suggests creative problem-solving. Consider exploring art, new skills, or innovative projects to stay fulfilled.",
+    es: "Tu alta apertura sugiere una resolución creativa de problemas. Considera explorar el arte, nuevas habilidades o proyectos innovadores para sentirte realizado.",
+    it: "La tua alta apertura suggerisce una risoluzione creativa dei problemi. Prova a esplorare l'arte, nuove competenze o progetti innovativi per sentirti realizzato.",
+  },
+  C: {
+    en: "Your conscientiousness shows strong discipline. Use structured routines and goal-setting to maximize productivity and long-term success.",
+    es: "Tu responsabilidad muestra una fuerte disciplina. Usa rutinas estructuradas y establecimiento de metas para maximizar la productividad y el éxito a largo plazo.",
+    it: "La tua coscienziosità mostra una forte disciplina. Usa routine strutturate e definizione di obiettivi per massimizzare produttività e successo a lungo termine.",
+  },
+  E: {
+    en: "Your extraversion energizes social settings. Maintain regular social interaction and collaborative environments to thrive personally and professionally.",
+    es: "Tu extraversión energiza los entornos sociales. Mantén interacción social regular y ambientes colaborativos para prosperar personal y profesionalmente.",
+    it: "La tua estroversione energizza gli ambienti sociali. Mantieni interazioni sociali regolari e contesti collaborativi per prosperare personalmente e professionalmente.",
+  },
+  A: {
+    en: "Your agreeableness supports strong relationships. Set healthy boundaries and practice assertive communication to maintain balance.",
+    es: "Tu amabilidad apoya relaciones sólidas. Establece límites saludables y practica la comunicación asertiva para mantener el equilibrio.",
+    it: "La tua amicalità supporta relazioni solide. Stabilisci confini sani e pratica la comunicazione assertiva per mantenere l'equilibrio.",
+  },
+  N: {
+    en: "Your neuroticism reflects emotional sensitivity. Try mindfulness, journaling, or therapy to build resilience and reduce stress.",
+    es: "Tu neuroticismo refleja sensibilidad emocional. Prueba mindfulness, llevar un diario o terapia para construir resiliencia y reducir el estrés.",
+    it: "Il tuo nevroticismo riflette sensibilità emotiva. Prova mindfulness, tenere un diario o terapia per costruire resilienza e ridurre lo stress.",
+  },
+};
+
 interface PsychologyModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -44,10 +72,10 @@ function getLikertLabel(locale: Locale): string {
   return "Select the option that best describes you.";
 }
 
-function getProgressLabel(locale: Locale, current: number, total: number, pct: number): string {
-  if (locale === "es") return `Pregunta ${current} de ${total} · ${pct}%`;
-  if (locale === "it") return `Domanda ${current} di ${total} · ${pct}%`;
-  return `Question ${current} of ${total} · ${pct}%`;
+function getProgressLabel(locale: Locale, current: number, total: number): string {
+  if (locale === "es") return `Pregunta ${current} de ${total}`;
+  if (locale === "it") return `Domanda ${current} di ${total}`;
+  return `Question ${current} of ${total}`;
 }
 
 function getSavedLabel(locale: Locale): string {
@@ -92,6 +120,12 @@ function getDisclaimer(locale: Locale): string {
   return "Educational purposes only. Not a medical diagnosis.";
 }
 
+function getAITitle(locale: Locale): string {
+  if (locale === "es") return "Recomendación personalizada";
+  if (locale === "it") return "Consiglio personalizzato";
+  return "Personalized insight";
+}
+
 export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyModalProps) {
   const [testState, setTestState] = useState<TestState>("intro");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -99,6 +133,7 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
   const [showSaved, setShowSaved] = useState(false);
   const [fadeIn, setFadeIn] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const autoAdvanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const test = bigFiveData.BIGFIVE_IPIP50 as unknown as TestDefinition;
   const totalQuestions = test.questions.length;
@@ -110,6 +145,9 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
       setFadeIn(false);
       requestAnimationFrame(() => setFadeIn(true));
     }
+    return () => {
+      if (autoAdvanceTimer.current) clearTimeout(autoAdvanceTimer.current);
+    };
   }, [isOpen]);
 
   const saveProgress = useCallback(() => {
@@ -156,6 +194,27 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
   const handleAnswer = (value: number) => {
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: value }));
   };
+
+  const advanceAfterAnswer = useCallback(() => {
+    if (autoAdvanceTimer.current) clearTimeout(autoAdvanceTimer.current);
+    autoAdvanceTimer.current = setTimeout(() => {
+      if (currentQuestionIndex < totalQuestions - 1) {
+        setCurrentQuestionIndex((prev) => prev + 1);
+      }
+    }, 500);
+  }, [currentQuestionIndex, totalQuestions]);
+
+  const handleAnswerAndAdvance = (value: number) => {
+    handleAnswer(value);
+    advanceAfterAnswer();
+  };
+
+  useEffect(() => {
+    if (answers[currentQuestion.id] !== undefined && testState === "active") {
+      advanceAfterAnswer();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers[currentQuestion.id]]);
 
   const handleNext = () => {
     if (currentQuestionIndex < totalQuestions - 1) {
@@ -226,7 +285,7 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
               totalQuestions={totalQuestions}
               progress={progress}
               selectedAnswer={answers[currentQuestion.id]}
-              onAnswer={handleAnswer}
+              onAnswer={handleAnswerAndAdvance}
               onNext={handleNext}
               onPrev={handlePrev}
               onSubmit={handleSubmit}
@@ -248,7 +307,10 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
 
         {/* Global disclaimer */}
         <div className="px-5 py-3 border-t border-white/5 bg-[#0B1220] flex-shrink-0">
-          <p className="text-[10px] text-center text-[#94A3B8] font-medium leading-relaxed">
+          <p className="text-[10px] text-center text-[#94A3B8] font-medium leading-relaxed flex items-center justify-center gap-1.5">
+            <svg className="w-3.5 h-3.5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
             {getDisclaimer(locale)}
           </p>
         </div>
@@ -332,7 +394,7 @@ function QuestionView({
 }) {
   const questionText = locale === "es" ? question.textES : locale === "it" ? question.textIT : question.textEN;
   const instruction = getLikertLabel(locale);
-  const progressLabel = getProgressLabel(locale, questionIndex + 1, totalQuestions, progress);
+  const progressLabel = getProgressLabel(locale, questionIndex + 1, totalQuestions);
   const savedLabel = getSavedLabel(locale);
 
   return (
@@ -340,7 +402,10 @@ function QuestionView({
       {/* Progress Bar */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold text-brand-cyan tracking-wide">{progressLabel}</span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-brand-cyan tracking-wide">{progressLabel}</span>
+            <span className="text-[10px] font-extrabold text-white bg-white/10 px-2 py-0.5 rounded-full">{progress}%</span>
+          </div>
           {showSaved && (
             <span className="badge badge-green text-[9px] animate-fade-in">{savedLabel}</span>
           )}
@@ -353,26 +418,28 @@ function QuestionView({
         </div>
       </div>
 
-      {/* Question Card */}
-      <div className="bg-white/5 border border-white/10 rounded-[20px] p-6 sm:p-8 mb-6">
+      {/* Question Card - Highlighted */}
+      <div className="relative bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 border border-brand-purple/30 rounded-[24px] p-6 sm:p-8 mb-6 shadow-[0_0_30px_rgba(139,92,246,0.15)]">
+        <div className="absolute inset-0 rounded-[24px] bg-gradient-to-br from-brand-purple/5 to-transparent pointer-events-none" />
+
         {/* Trait indicator */}
         <div className="inline-flex items-center gap-2 mb-4">
           <span
-            className="w-2.5 h-2.5 rounded-full"
+            className="w-3 h-3 rounded-full shadow-[0_0_8px_rgba(139,92,246,0.6)]"
             style={{ backgroundColor: TRAIT_COLORS[question.trait] }}
           />
-          <span className="text-xs font-bold text-[#94A3B8] uppercase tracking-wider">
+          <span className="text-xs font-bold text-white uppercase tracking-widest">
             {TRAIT_LABELS[question.trait]?.en || question.trait}
           </span>
         </div>
 
         {/* Question */}
-        <p className="text-xl sm:text-2xl font-bold text-white text-center leading-snug mb-3">
+        <p className="text-xl sm:text-2xl font-extrabold text-white text-center leading-snug mb-3">
           {questionText}
         </p>
         <p className="text-xs text-[#94A3B8] text-center font-medium mb-8">{instruction}</p>
 
-        {/* Likert Scale */}
+        {/* Likert Scale with emojis */}
         <div className="flex flex-col gap-2.5">
           {LIKERT_OPTIONS.map((option) => {
             const isSelected = selectedAnswer === option.value;
@@ -386,8 +453,8 @@ function QuestionView({
                   ${isSelected ? option.color.replace("hover:", "").replace("hover:", "") + " ring-2 ring-offset-0 scale-[1.01]" : option.color}
                 `}
               >
-                <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold flex-shrink-0">
-                  {option.value}
+                <span className="text-2xl w-10 h-10 flex items-center justify-center flex-shrink-0">
+                  {option.emoji}
                 </span>
                 <span className="flex-1">
                   {locale === "es" ? option.labelES : locale === "it" ? option.labelIT : option.labelEN}
@@ -477,6 +544,10 @@ function ResultsView({
 
   const polygonPoints = points.map((p) => `${p.x},${p.y}`).join(" ");
 
+  const topTraits = [...result.traits].sort((a, b) => b.percentage - a.percentage).slice(0, 2);
+  const recommendationKey = topTraits[0]?.trait || "O";
+  const recommendationText = AI_RECOMMENDATIONS[recommendationKey]?.[locale === "es" ? "es" : locale === "it" ? "it" : "en"] || AI_RECOMMENDATIONS.O.en;
+
   return (
     <div className="p-5 sm:p-6">
       <h3 className="text-2xl sm:text-3xl font-extrabold text-white text-center mb-2">Your Results</h3>
@@ -549,22 +620,31 @@ function ResultsView({
         </svg>
       </div>
 
-      {/* Score Cards */}
-      <div className="grid grid-cols-5 gap-1.5 mb-6">
+      {/* Score Cards - multiline friendly */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6">
         {result.traits.map((trait) => (
           <div
             key={trait.trait}
-            className="rounded-xl p-2 sm:p-3 text-center border border-white/10"
+            className="rounded-2xl p-3 sm:p-4 text-center border border-white/10 break-words"
             style={{ backgroundColor: `${trait.color}15` }}
           >
-            <div className="text-lg sm:text-xl font-extrabold" style={{ color: trait.color }}>
+            <div className="text-2xl sm:text-3xl font-extrabold leading-none" style={{ color: trait.color }}>
               {trait.percentage}%
             </div>
-            <div className="text-[9px] sm:text-[10px] text-[#94A3B8] font-bold uppercase tracking-wider mt-0.5">
+            <div className="text-[10px] sm:text-xs text-[#CBD5E1] font-bold uppercase tracking-wider mt-1.5 leading-snug">
               {trait.label}
             </div>
           </div>
         ))}
+      </div>
+
+      {/* AI Recommendation */}
+      <div className="bg-gradient-to-br from-brand-cyan/10 to-brand-purple/10 border border-brand-cyan/20 rounded-2xl p-4 sm:p-5 mb-6">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-xl">🤖</span>
+          <span className="text-xs font-bold text-brand-cyan uppercase tracking-wider">{getAITitle(locale)}</span>
+        </div>
+        <p className="text-sm text-[#CBD5E1] leading-relaxed">{recommendationText}</p>
       </div>
 
       {/* Share Buttons */}

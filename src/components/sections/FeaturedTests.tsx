@@ -69,7 +69,7 @@ export const FeaturedTests: React.FC = () => {
                   return (
                     <Link
                       key={test.id}
-                      href={`#${test.slug}`}
+                      href={test.id === "big-five" ? "/test/big-five" : `#${test.slug}`}
                       className="group block px-5 py-4 hover:bg-white/5 transition-all duration-200"
                     >
                       <div className="flex items-start gap-3">
