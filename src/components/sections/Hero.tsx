@@ -10,7 +10,7 @@ export const Hero: React.FC = () => {
 
   const scrollToTests = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.location.href = "/test/big-five";
+    window.location.href = "/test";
   };
 
   const featuredTest = psychologyTests[0]; // Big Five

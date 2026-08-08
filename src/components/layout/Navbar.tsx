@@ -163,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({ locale: controlledLocale, onLoca
 
           {/* Desktop Only CTA */}
           <Link
-            href="#"
+            href="/test"
             className="hidden md:inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold text-white gradient-primary hover:shadow-lg hover:shadow-brand-purple/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
           >
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
