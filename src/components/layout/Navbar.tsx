@@ -5,11 +5,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { translations } from "@/data/translations";
 
-export const Navbar: React.FC = () => {
-  const t = translations.en.nav;
+interface NavbarProps {
+  locale?: string;
+  onLocaleChange?: (lang: string) => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ locale: controlledLocale, onLocaleChange }) => {
+  const isControlled = controlledLocale !== undefined;
+  const [internalLang, setInternalLang] = useState("EN");
   const [isLangOpen, setIsLangOpen] = useState(false);
-  const [lang, setLang] = useState("EN");
   const [scrolled, setScrolled] = useState(false);
+  const lang = isControlled ? controlledLocale : internalLang;
+  const setLang = isControlled && onLocaleChange ? onLocaleChange : setInternalLang;
+  const t = translations.en.nav;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +26,11 @@ export const Navbar: React.FC = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleLangChange = (newLang: string) => {
+    setLang(newLang.toLowerCase());
+    setIsLangOpen(false);
+  };
 
   const categories = [
     { name: t.categories.personality, desc: "OCEAN model, traits, behaviors", href: "#", icon: "🧠" },
@@ -56,7 +69,7 @@ export const Navbar: React.FC = () => {
           <Link href="#" className="px-4 py-2 rounded-full hover:text-white hover:bg-white/10 transition-all duration-200">
             {t.home}
           </Link>
-          
+
           {/* MegaMenu Trigger */}
           <div className="relative group/menu py-2">
             <button className="flex items-center gap-1.5 px-4 py-2 rounded-full hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none">
@@ -114,7 +127,7 @@ export const Navbar: React.FC = () => {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>{lang}</span>
+              <span>{lang === "en" ? "EN" : lang === "es" ? "ES" : "IT"}</span>
               <svg className={`w-3 h-3 transition-transform duration-300 ${isLangOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
@@ -124,29 +137,25 @@ export const Navbar: React.FC = () => {
             {isLangOpen && (
               <div className="absolute right-0 mt-2 w-36 bg-[#111827] rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.5)] border border-white/10 py-2 z-50 animate-scale-in origin-top-right">
                 <button
-                  onClick={() => { setLang("EN"); setIsLangOpen(false); }}
-                  className="w-full text-left px-4 py-2.5 text-sm text-white hover:bg-white/10 font-bold transition-colors duration-200 flex items-center justify-between"
+                  onClick={() => handleLangChange("EN")}
+                  className={`w-full text-left px-4 py-2.5 text-sm font-bold transition-colors duration-200 flex items-center justify-between ${lang === "en" ? "text-white" : "text-[#94A3B8] hover:text-white hover:bg-white/10"}`}
                 >
                   <span>English (EN)</span>
-                  <span className="text-brand-cyan">✓</span>
+                  {lang === "en" && <span className="text-brand-cyan">✓</span>}
                 </button>
                 <button
-                  onClick={() => { setLang("ES"); setIsLangOpen(false); }}
-                  className="w-full text-left px-4 py-2.5 text-sm text-[#94A3B8] font-bold cursor-not-allowed flex items-center justify-between"
-                  title="Coming Soon"
-                  disabled
+                  onClick={() => handleLangChange("ES")}
+                  className={`w-full text-left px-4 py-2.5 text-sm font-bold transition-colors duration-200 flex items-center justify-between ${lang === "es" ? "text-white" : "text-[#94A3B8] hover:text-white hover:bg-white/10"}`}
                 >
                   <span>Español</span>
-                  <span className="text-[10px] bg-white/10 text-[#94A3B8] px-1.5 py-0.5 rounded-full uppercase tracking-wider font-bold">soon</span>
+                  {lang === "es" && <span className="text-brand-cyan">✓</span>}
                 </button>
                 <button
-                  onClick={() => { setLang("IT"); setIsLangOpen(false); }}
-                  className="w-full text-left px-4 py-2.5 text-sm text-[#94A3B8] font-bold cursor-not-allowed flex items-center justify-between"
-                  title="Coming Soon"
-                  disabled
+                  onClick={() => handleLangChange("IT")}
+                  className={`w-full text-left px-4 py-2.5 text-sm font-bold transition-colors duration-200 flex items-center justify-between ${lang === "it" ? "text-white" : "text-[#94A3B8] hover:text-white hover:bg-white/10"}`}
                 >
                   <span>Italiano</span>
-                  <span className="text-[10px] bg-white/10 text-[#94A3B8] px-1.5 py-0.5 rounded-full uppercase tracking-wider font-bold">soon</span>
+                  {lang === "it" && <span className="text-brand-cyan">✓</span>}
                 </button>
               </div>
             )}
