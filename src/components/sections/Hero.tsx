@@ -114,12 +114,12 @@ export const Hero: React.FC = () => {
 
           {/* ========Right Content - Desktop: Featured Preview Card, Mobile: Compact Cards====== */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            
+
             {/* Desktop: Featured Test Preview Card */}
             <div className="hidden lg:block card-dark p-6 relative overflow-hidden group hover:border-brand-purple/30 transition-all duration-300">
               {/* Top gradient accent */}
               <div className="absolute top-0 left-0 right-0" />
-              
+
               {/* Card Content */}
               <div className="flex flex-col gap-4">
                 {/* Header */}

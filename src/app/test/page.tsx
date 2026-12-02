@@ -4,6 +4,7 @@ import BottomNav from "@/components/layout/BottomNav";
 import Footer from "@/components/layout/Footer";
 import TestSearch from "@/components/test/TestSearch";
 import { psychologyTests } from "@/data/tests";
+import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://psychtesthub.vercel.app"),
@@ -254,6 +255,7 @@ export default function TestsPage() {
 
       <Footer />
       <BottomNav />
+      <ScrollToTopButton />
     </div>
   );
 }

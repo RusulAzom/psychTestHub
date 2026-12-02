@@ -12,7 +12,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ locale: controlledLocale, onLocaleChange }) => {
   const isControlled = controlledLocale !== undefined;
-  const [internalLang, setInternalLang] = useState("EN");
+  const [internalLang, setInternalLang] = useState("en");
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const lang = isControlled ? controlledLocale : internalLang;
@@ -55,8 +55,8 @@ export const Navbar: React.FC<NavbarProps> = ({ locale: controlledLocale, onLoca
               src="/logo.jpg"
               alt="PsychTestHub Logo - Psychology and Self Discovery"
               fill
+              sizes="44px"
               className="object-cover"
-              priority
             />
           </div>
           <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
