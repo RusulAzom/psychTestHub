@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   description: "Discover yourself with free, scientifically validated psychology tests. Get instant, deep insights into your personality, attachment style, and dark traits with no registration required.",
   keywords: ["psychology tests", "personality test", "attachment style test", "big five personality", "ocean", "dark triad test", "free test", "no signup", "mental health self-assessment"],
   authors: [{ name: "PsychTestHub Team" }],
+  verification: {
+    google: "ovnP-69alcLGO--azfwuO8WqPehyjWS5B3CeGXROS5E",
+  },
   icons: {
     icon: "/logo.jpg",
     shortcut: "/logo.jpg",
