@@ -24,6 +24,7 @@ interface TestSearchProps {
 
 const getTestHref = (testId: string) => {
   if (testId === "big-five") return "/test/big-five";
+  if (testId === "adhd") return "/test/adhd";
   return `#${testId}`;
 };
 

@@ -13,6 +13,17 @@ export const Hero: React.FC = () => {
     window.location.href = "/test";
   };
 
+  const goToAdhd = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.location.href = "/test/adhd";
+  };
+
+  const getTestHref = (testId: string) => {
+    if (testId === "big-five") return "/test/big-five";
+    if (testId === "adhd") return "/test/adhd";
+    return `#${testId}`;
+  };
+
   const featuredTest = psychologyTests[0]; // Big Five
   const popularTests = psychologyTests.slice(1, 8); // Next 7 tests
 
@@ -61,7 +72,7 @@ export const Hero: React.FC = () => {
 
             {/* CTA Button */}
             <Button
-              onClick={scrollToTests}
+              onClick={goToAdhd}
               variant="primary"
               size="lg"
               icon="lightning"
@@ -185,9 +196,9 @@ export const Hero: React.FC = () => {
                   {popularTests.map((test) => (
                     <a
                       key={test.id}
-                        href={`#${test.slug}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-brand-purple/30 hover:bg-white/10 transition-all duration-200 text-xs font-bold text-[#CBD5E1] hover:text-white"
-                      >
+                      href={getTestHref(test.id)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-brand-purple/30 hover:bg-white/10 transition-all duration-200 text-xs font-bold text-[#CBD5E1] hover:text-white"
+                    >
                         <span>{test.icon || "📝"}</span>
                         <span>{test.title.replace(" Test", "").replace(" Assessment", "")}</span>
                       </a>
@@ -226,10 +237,10 @@ export const Hero: React.FC = () => {
 
               {/* Quick Test Cards */}
               {popularTests.slice(0, 5).map((test) => (
-                <div
+                <a
                   key={test.id}
+                  href={getTestHref(test.id)}
                   className="card-dark p-4 flex items-center gap-3 hover:border-brand-purple/30 transition-all duration-200 cursor-pointer"
-                  onClick={() => document.getElementById(test.slug)?.scrollIntoView({ behavior: "smooth" })}
                 >
                   <span className="text-2xl">{test.icon || "📝"}</span>
                   <div className="flex-1 min-w-0">
@@ -243,7 +254,7 @@ export const Hero: React.FC = () => {
                   <svg className="w-5 h-5 text-brand-purple flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
-                </div>
+                </a>
               ))}
             </div>
 

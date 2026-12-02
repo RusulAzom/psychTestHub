@@ -169,7 +169,7 @@ export default function TestsPage() {
                         {categoryTests.map((test) => (
                           <a
                             key={test.id}
-                            href={test.id === "big-five" ? "/test/big-five" : `#${test.slug}`}
+                            href={test.id === "big-five" ? "/test/big-five" : test.id === "adhd" ? "/test/adhd" : `#${test.slug}`}
                             className="group block p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-purple/30 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"
                           >
                             <div className="flex items-start gap-3 mb-3">

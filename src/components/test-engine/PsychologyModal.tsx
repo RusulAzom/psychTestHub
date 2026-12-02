@@ -1,14 +1,37 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { TestDefinition, Locale } from "@/lib/scoring";
-import { calculateScore } from "@/lib/scoring";
+import { TestDefinition, Locale, ScoringResult, calculateScore, getTraitLabel, getTraitColor } from "@/lib/scoring";
 import { Button } from "@/components/ui/Button";
 import bigFiveData from "@/data/test-definitions/big-five-ipip-50.json";
 
 type TestState = "intro" | "active" | "results";
 
-const LIKERT_OPTIONS = [
+export interface LikertOption {
+  value: number;
+  emoji: string;
+  labelEN: string;
+  labelES: string;
+  labelIT: string;
+  color: string;
+}
+
+export interface EngineConfig {
+  storageKey: string;
+  likertOptions: LikertOption[];
+  traitLabels?: Record<string, { en: string; es: string; it: string }>;
+  traitColors?: Record<string, string>;
+  recommendations?: Record<string, { en: string; es: string; it: string }>;
+  introTitle: string;
+  introSubtitle: string;
+  introMeta: string;
+  introDescription: string;
+  resultTitle: string;
+  resultSubtitle: string;
+  shareText: (result: ScoringResult) => string;
+}
+
+const DEFAULT_LIKERT: LikertOption[] = [
   { value: 1, emoji: "😠", labelEN: "Strongly Disagree", labelES: "Totalmente en desacuerdo", labelIT: "Fortemente in disaccordo", color: "bg-rose-500/10 border-rose-500/40 text-rose-300 hover:border-rose-400 hover:bg-rose-500/20" },
   { value: 2, emoji: "😕", labelEN: "Disagree", labelES: "En desacuerdo", labelIT: "In disaccordo", color: "bg-orange-500/10 border-orange-500/40 text-orange-300 hover:border-orange-400 hover:bg-orange-500/20" },
   { value: 3, emoji: "🤔", labelEN: "Neutral", labelES: "Neutral", labelIT: "Neutro", color: "bg-amber-500/10 border-amber-500/40 text-amber-300 hover:border-amber-400 hover:bg-amber-500/20" },
@@ -16,15 +39,7 @@ const LIKERT_OPTIONS = [
   { value: 5, emoji: "🤩", labelEN: "Strongly Agree", labelES: "Totalmente de acuerdo", labelIT: "Fortemente d'accordo", color: "bg-teal-500/10 border-teal-500/40 text-teal-300 hover:border-teal-400 hover:bg-teal-500/20" },
 ];
 
-const TRAIT_COLORS: Record<string, string> = {
-  O: "#06B6D4",
-  C: "#8B5CF6",
-  E: "#EC4899",
-  A: "#10B981",
-  N: "#F59E0B",
-};
-
-const TRAIT_LABELS: Record<string, { en: string; es: string; it: string }> = {
+const DEFAULT_TRAIT_LABELS: Record<string, { en: string; es: string; it: string }> = {
   O: { en: "Openness", es: "Apertura", it: "Apertura" },
   C: { en: "Conscientiousness", es: "Responsabilidad", it: "Coscienziosità" },
   E: { en: "Extraversion", es: "Extraversión", it: "Estroversione" },
@@ -32,7 +47,15 @@ const TRAIT_LABELS: Record<string, { en: string; es: string; it: string }> = {
   N: { en: "Neuroticism", es: "Neuroticismo", it: "Nevroticismo" },
 };
 
-const AI_RECOMMENDATIONS: Record<string, { en: string; es: string; it: string }> = {
+const DEFAULT_TRAIT_COLORS: Record<string, string> = {
+  O: "#06B6D4",
+  C: "#8B5CF6",
+  E: "#EC4899",
+  A: "#10B981",
+  N: "#F59E0B",
+};
+
+const DEFAULT_RECOMMENDATIONS: Record<string, { en: string; es: string; it: string }> = {
   O: {
     en: "Your high openness suggests creative problem-solving. Consider exploring art, new skills, or innovative projects to stay fulfilled.",
     es: "Tu alta apertura sugiere una resolución creativa de problemas. Considera explorar el arte, nuevas habilidades o proyectos innovadores para sentirte realizado.",
@@ -60,10 +83,28 @@ const AI_RECOMMENDATIONS: Record<string, { en: string; es: string; it: string }>
   },
 };
 
+const BIG_FIVE_CONFIG: EngineConfig = {
+  storageKey: "bigfive_progress_",
+  likertOptions: DEFAULT_LIKERT,
+  traitLabels: DEFAULT_TRAIT_LABELS,
+  traitColors: DEFAULT_TRAIT_COLORS,
+  recommendations: DEFAULT_RECOMMENDATIONS,
+  introTitle: "Big Five Personality",
+  introSubtitle: "OCEAN Model",
+  introMeta: "50 questions · ~8 minutes",
+  introDescription: "Discover your Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.",
+  resultTitle: "Your Results",
+  resultSubtitle: "Big Five Personality Profile",
+  shareText: (r) =>
+    `My Big Five Personality Results: Openness ${r.percentages.O}%, Conscientiousness ${r.percentages.C}%, Extraversion ${r.percentages.E}%, Agreeableness ${r.percentages.A}%, Neuroticism ${r.percentages.N}%`,
+};
+
 interface PsychologyModalProps {
   isOpen: boolean;
   onClose: () => void;
   locale: Locale;
+  test?: TestDefinition;
+  config?: EngineConfig;
 }
 
 function getLikertLabel(locale: Locale): string {
@@ -126,7 +167,13 @@ function getAITitle(locale: Locale): string {
   return "Personalized insight";
 }
 
-export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyModalProps) {
+export default function PsychologyModal({
+  isOpen,
+  onClose,
+  locale,
+  test = bigFiveData.BIGFIVE_IPIP50 as unknown as TestDefinition,
+  config = BIG_FIVE_CONFIG,
+}: PsychologyModalProps) {
   const [testState, setTestState] = useState<TestState>("intro");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -135,7 +182,6 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
   const contentRef = useRef<HTMLDivElement>(null);
   const autoAdvanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const test = bigFiveData.BIGFIVE_IPIP50 as unknown as TestDefinition;
   const totalQuestions = test.questions.length;
   const currentQuestion = test.questions[currentQuestionIndex];
   const progress = Math.round(((currentQuestionIndex + 1) / totalQuestions) * 100);
@@ -153,7 +199,7 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
   const saveProgress = useCallback(() => {
     try {
       localStorage.setItem(
-        `bigfive_progress_${locale}`,
+        `${config.storageKey}${locale}`,
         JSON.stringify({ answers, currentQuestionIndex })
       );
       setShowSaved(true);
@@ -161,7 +207,7 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
     } catch {
       // localStorage unavailable
     }
-  }, [answers, currentQuestionIndex, locale]);
+  }, [answers, currentQuestionIndex, locale, config.storageKey]);
 
   useEffect(() => {
     if (testState === "active") {
@@ -172,7 +218,7 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
   useEffect(() => {
     if (isOpen) {
       try {
-        const saved = localStorage.getItem(`bigfive_progress_${locale}`);
+        const saved = localStorage.getItem(`${config.storageKey}${locale}`);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed.answers && Object.keys(parsed.answers).length > 0) {
@@ -189,7 +235,7 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
       setAnswers({});
       setShowSaved(false);
     }
-  }, [isOpen, locale]);
+  }, [isOpen, locale, config.storageKey]);
 
   const handleAnswer = (value: number) => {
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: value }));
@@ -237,18 +283,18 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
     setAnswers({});
     setCurrentQuestionIndex(0);
     setTestState("intro");
-    localStorage.removeItem(`bigfive_progress_${locale}`);
+    localStorage.removeItem(`${config.storageKey}${locale}`);
   };
 
   const handleShare = (platform: string) => {
     const result = calculateScore(test, answers);
-    const text = `My Big Five Personality Results: Openness ${result.percentages.O}%, Conscientiousness ${result.percentages.C}%, Extraversion ${result.percentages.E}%, Agreeableness ${result.percentages.A}%, Neuroticism ${result.percentages.N}%`;
+    const text = config.shareText(result);
     const url = window.location.href;
 
     if (platform === "twitter") {
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank");
     } else if (platform === "reddit") {
-      window.open(`https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent("My Big Five Personality Results")}`, "_blank");
+      window.open(`https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}`, "_blank");
     } else if (platform === "pinterest") {
       window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&description=${encodeURIComponent(text)}`, "_blank");
     }
@@ -274,12 +320,13 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
 
         <div ref={contentRef} className="flex-1 overflow-y-auto scrollbar-none">
           {testState === "intro" && (
-            <IntroView locale={locale} onStart={() => setTestState("active")} />
+            <IntroView locale={locale} config={config} onStart={() => setTestState("active")} />
           )}
 
           {testState === "active" && (
             <QuestionView
               locale={locale}
+              config={config}
               question={currentQuestion}
               questionIndex={currentQuestionIndex}
               totalQuestions={totalQuestions}
@@ -298,6 +345,8 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
           {testState === "results" && (
             <ResultsView
               locale={locale}
+              config={config}
+              test={test}
               answers={answers}
               onRetake={handleRetake}
               onShare={handleShare}
@@ -319,7 +368,7 @@ export default function PsychologyModal({ isOpen, onClose, locale }: PsychologyM
   );
 }
 
-function IntroView({ locale, onStart }: { locale: Locale; onStart: () => void }) {
+function IntroView({ locale, config, onStart }: { locale: Locale; config: EngineConfig; onStart: () => void }) {
   return (
     <div className="p-6 sm:p-8 text-center">
       {/* Hero visual */}
@@ -340,17 +389,17 @@ function IntroView({ locale, onStart }: { locale: Locale; onStart: () => void })
       </div>
 
       <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 leading-tight">
-        Big Five Personality
+        {config.introTitle}
         <br />
-        <span className="text-gradient-primary">OCEAN Model</span>
+        <span className="text-gradient-primary">{config.introSubtitle}</span>
       </h2>
 
       <p className="text-[#94A3B8] text-sm sm:text-base mb-2 font-medium">
-        50 questions · ~8 minutes
+        {config.introMeta}
       </p>
 
       <p className="text-[#CBD5E1] text-sm sm:text-base mb-8 max-w-xs mx-auto leading-relaxed">
-        Discover your Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.
+        {config.introDescription}
       </p>
 
       <Button variant="primary" size="lg" onClick={onStart} className="w-full sm:w-auto px-12">
@@ -365,6 +414,7 @@ function IntroView({ locale, onStart }: { locale: Locale; onStart: () => void })
 
 function QuestionView({
   locale,
+  config,
   question,
   questionIndex,
   totalQuestions,
@@ -379,6 +429,7 @@ function QuestionView({
   isLast,
 }: {
   locale: Locale;
+  config: EngineConfig;
   question: { id: string; trait: string; textEN: string; textES: string; textIT: string };
   questionIndex: number;
   totalQuestions: number;
@@ -396,6 +447,8 @@ function QuestionView({
   const instruction = getLikertLabel(locale);
   const progressLabel = getProgressLabel(locale, questionIndex + 1, totalQuestions);
   const savedLabel = getSavedLabel(locale);
+  const traitLabel = config.traitLabels?.[question.trait]?.en || getTraitLabel(question.trait, "en");
+  const traitColor = config.traitColors?.[question.trait] || getTraitColor(question.trait);
 
   return (
     <div className="p-5 sm:p-6">
@@ -426,10 +479,10 @@ function QuestionView({
         <div className="inline-flex items-center gap-2 mb-4">
           <span
             className="w-3 h-3 rounded-full shadow-[0_0_8px_rgba(139,92,246,0.6)]"
-            style={{ backgroundColor: TRAIT_COLORS[question.trait] }}
+            style={{ backgroundColor: traitColor }}
           />
           <span className="text-xs font-bold text-white uppercase tracking-widest">
-            {TRAIT_LABELS[question.trait]?.en || question.trait}
+            {traitLabel}
           </span>
         </div>
 
@@ -441,7 +494,7 @@ function QuestionView({
 
         {/* Likert Scale with emojis */}
         <div className="flex flex-col gap-2.5">
-          {LIKERT_OPTIONS.map((option) => {
+          {config.likertOptions.map((option) => {
             const isSelected = selectedAnswer === option.value;
             return (
               <button
@@ -516,23 +569,27 @@ function QuestionView({
 
 function ResultsView({
   locale,
+  config,
+  test,
   answers,
   onRetake,
   onShare,
 }: {
   locale: Locale;
+  config: EngineConfig;
+  test: TestDefinition;
   answers: Record<string, number>;
   onRetake: () => void;
   onShare: (platform: string) => void;
 }) {
-  const test = bigFiveData.BIGFIVE_IPIP50 as unknown as TestDefinition;
   const result = calculateScore(test, answers);
   const centerX = 100;
   const centerY = 100;
   const radius = 70;
-  const sides = 5;
+  const sides = result.traits.length;
   const angleStep = (2 * Math.PI) / sides;
   const startAngle = -Math.PI / 2;
+  const useRadar = sides >= 3;
 
   const points = result.traits.map((trait, i) => {
     const angle = startAngle + i * angleStep;
@@ -545,80 +602,102 @@ function ResultsView({
   const polygonPoints = points.map((p) => `${p.x},${p.y}`).join(" ");
 
   const topTraits = [...result.traits].sort((a, b) => b.percentage - a.percentage).slice(0, 2);
-  const recommendationKey = topTraits[0]?.trait || "O";
-  const recommendationText = AI_RECOMMENDATIONS[recommendationKey]?.[locale === "es" ? "es" : locale === "it" ? "it" : "en"] || AI_RECOMMENDATIONS.O.en;
+  const recommendationKey = topTraits[0]?.trait || result.traits[0]?.trait || "O";
+  const recommendationText =
+    config.recommendations?.[recommendationKey]?.[locale === "es" ? "es" : locale === "it" ? "it" : "en"] ||
+    config.recommendations?.[result.traits[0]?.trait]?.en ||
+    "Keep exploring your results to understand your unique patterns.";
 
   return (
     <div className="p-5 sm:p-6">
-      <h3 className="text-2xl sm:text-3xl font-extrabold text-white text-center mb-2">Your Results</h3>
-      <p className="text-sm text-[#94A3B8] text-center mb-6 font-medium">Big Five Personality Profile</p>
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-white text-center mb-2">{config.resultTitle}</h3>
+      <p className="text-sm text-[#94A3B8] text-center mb-6 font-medium">{config.resultSubtitle}</p>
 
-      {/* Radar Chart */}
-      <div className="relative w-full max-w-xs mx-auto mb-6">
-        <svg viewBox="0 0 200 200" className="w-full h-auto">
-          {/* Grid */}
-          {[0.25, 0.5, 0.75, 1].map((level) => (
-            <polygon
-              key={level}
-              points={Array.from({ length: sides }).map((_, i) => {
-                const angle = startAngle + i * angleStep;
-                return `${centerX + radius * level * Math.cos(angle)},${centerY + radius * level * Math.sin(angle)}`;
-              }).join(" ")}
-              fill="none"
-              stroke="rgba(255,255,255,0.06)"
-              strokeWidth="1"
-            />
-          ))}
-          {/* Axes */}
-          {points.map((point, i) => (
-            <line
-              key={i}
-              x1={centerX}
-              y1={centerY}
-              x2={centerX + radius * Math.cos(startAngle + i * angleStep)}
-              y2={centerY + radius * Math.sin(startAngle + i * angleStep)}
-              stroke="rgba(255,255,255,0.08)"
-              strokeWidth="1"
-            />
-          ))}
-          {/* Data polygon */}
-          <polygon
-            points={polygonPoints}
-            fill="rgba(139,92,246,0.15)"
-            stroke="rgba(139,92,246,0.8)"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          {/* Data points */}
-          {points.map((point, i) => (
-            <circle key={i} cx={point.x} cy={point.y} r="5" fill={point.color} stroke="#fff" strokeWidth="2" />
-          ))}
-          {/* Labels */}
-          {points.map((point, i) => {
-            const labelRadius = radius + 22;
-            const angle = startAngle + i * angleStep;
-            const x = centerX + labelRadius * Math.cos(angle);
-            const y = centerY + labelRadius * Math.sin(angle);
-            return (
-              <text
+      {/* Radar Chart (>=3 traits) or Bars (<3 traits) */}
+      {useRadar ? (
+        <div className="relative w-full max-w-xs mx-auto mb-6">
+          <svg viewBox="0 0 200 200" className="w-full h-auto">
+            {/* Grid */}
+            {[0.25, 0.5, 0.75, 1].map((level) => (
+              <polygon
+                key={level}
+                points={Array.from({ length: sides }).map((_, i) => {
+                  const angle = startAngle + i * angleStep;
+                  return `${centerX + radius * level * Math.cos(angle)},${centerY + radius * level * Math.sin(angle)}`;
+                }).join(" ")}
+                fill="none"
+                stroke="rgba(255,255,255,0.06)"
+                strokeWidth="1"
+              />
+            ))}
+            {/* Axes */}
+            {points.map((point, i) => (
+              <line
                 key={i}
-                x={x}
-                y={y}
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fill="#CBD5E1"
-                fontSize="10"
-                fontWeight="bold"
-              >
-                {point.label}
-                <tspan x={x} y={y + 12} fill="#94A3B8" fontSize="9" fontWeight="normal">
-                  {point.percentage}%
-                </tspan>
-              </text>
-            );
-          })}
-        </svg>
-      </div>
+                x1={centerX}
+                y1={centerY}
+                x2={centerX + radius * Math.cos(startAngle + i * angleStep)}
+                y2={centerY + radius * Math.sin(startAngle + i * angleStep)}
+                stroke="rgba(255,255,255,0.08)"
+                strokeWidth="1"
+              />
+            ))}
+            {/* Data polygon */}
+            <polygon
+              points={polygonPoints}
+              fill="rgba(139,92,246,0.15)"
+              stroke="rgba(139,92,246,0.8)"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            {/* Data points */}
+            {points.map((point, i) => (
+              <circle key={i} cx={point.x} cy={point.y} r="5" fill={point.color} stroke="#fff" strokeWidth="2" />
+            ))}
+            {/* Labels */}
+            {points.map((point, i) => {
+              const labelRadius = radius + 22;
+              const angle = startAngle + i * angleStep;
+              const x = centerX + labelRadius * Math.cos(angle);
+              const y = centerY + labelRadius * Math.sin(angle);
+              return (
+                <text
+                  key={i}
+                  x={x}
+                  y={y}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fill="#CBD5E1"
+                  fontSize="10"
+                  fontWeight="bold"
+                >
+                  {point.label}
+                  <tspan x={x} y={y + 12} fill="#94A3B8" fontSize="9" fontWeight="normal">
+                    {point.percentage}%
+                  </tspan>
+                </text>
+              );
+            })}
+          </svg>
+        </div>
+      ) : (
+        <div className="mb-6 space-y-4">
+          {result.traits.map((trait) => (
+            <div key={trait.trait}>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-sm font-bold text-white">{trait.label}</span>
+                <span className="text-sm font-extrabold" style={{ color: trait.color }}>{trait.percentage}%</span>
+              </div>
+              <div className="h-3 bg-white/5 rounded-full overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-700 ease-out"
+                  style={{ width: `${trait.percentage}%`, backgroundColor: trait.color }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Score Cards - multiline friendly */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6">

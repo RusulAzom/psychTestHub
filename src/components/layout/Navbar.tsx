@@ -33,10 +33,10 @@ export const Navbar: React.FC<NavbarProps> = ({ locale: controlledLocale, onLoca
   };
 
   const categories = [
-    { name: t.categories.personality, desc: "OCEAN model, traits, behaviors", href: "#", icon: "🧠" },
-    { name: t.categories.relationships, desc: "Attachment style, compatibility", href: "#", icon: "❤️" },
-    { name: t.categories.mindDark, desc: "Dark Triad, screeners, habits", href: "#", icon: "👁️" },
-    { name: t.categories.careerWellness, desc: "Anxiety, career alignment, wellness", href: "#", icon: "💼" },
+    { name: t.categories.personality, desc: "OCEAN model, traits, behaviors", href: "/test", icon: "🧠" },
+    { name: t.categories.relationships, desc: "Attachment style, compatibility", href: "/test", icon: "❤️" },
+    { name: t.categories.mindDark, desc: "Dark Triad, screeners, habits", href: "/test", icon: "👁️" },
+    { name: t.categories.careerWellness, desc: "Anxiety, career alignment, wellness", href: "/test", icon: "💼" },
   ];
 
   return (
@@ -105,6 +105,27 @@ export const Navbar: React.FC<NavbarProps> = ({ locale: controlledLocale, onLoca
                   </Link>
                 ))}
               </div>
+
+              {/* Featured quick link */}
+              <Link
+                href="/test/adhd"
+                className="mt-3 flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-brand-purple/15 to-brand-cyan/10 border border-brand-purple/20 hover:border-brand-purple/40 transition-all duration-200 group/item"
+              >
+                <div className="w-12 h-12 rounded-xl bg-[#1E1B4B] shadow-sm flex items-center justify-center text-xl border border-white/10 group-hover/item:scale-110 transition-all duration-200">
+                  🎯
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="font-bold text-white text-sm group-hover/item:text-brand-cyan transition-colors duration-200">
+                    ADHD Test (ASRS)
+                  </div>
+                  <div className="text-xs text-[#94A3B8] font-medium mt-0.5 leading-tight">
+                    Attention &amp; activity screener · 18 questions
+                  </div>
+                </div>
+                <svg className="w-5 h-5 text-brand-cyan flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
             </div>
           </div>
 

@@ -23,21 +23,7 @@ export interface TestDefinition {
 
 export type Locale = "en" | "es" | "it";
 
-export interface RawScores {
-  O: number;
-  C: number;
-  E: number;
-  A: number;
-  N: number;
-}
-
-export interface PercentageScores {
-  O: number;
-  C: number;
-  E: number;
-  A: number;
-  N: number;
-}
+export type ScoreMap = Record<string, number>;
 
 export interface TraitResult {
   trait: string;
@@ -48,8 +34,8 @@ export interface TraitResult {
 }
 
 export interface ScoringResult {
-  raw: RawScores;
-  percentages: PercentageScores;
+  raw: ScoreMap;
+  percentages: ScoreMap;
   traits: TraitResult[];
 }
 
@@ -59,6 +45,8 @@ const TRAIT_LABELS: Record<string, { en: string; es: string; it: string }> = {
   E: { en: "Extraversion", es: "Extraversión", it: "Estroversione" },
   A: { en: "Agreeableness", es: "Amabilidad", it: "Amicalità" },
   N: { en: "Neuroticism", es: "Neuroticismo", it: "Nevroticismo" },
+  IN: { en: "Inattention", es: "Inatención", it: "Disattenzione" },
+  HY: { en: "Hyperactivity", es: "Hiperactividad", it: "Iperattività" },
 };
 
 const TRAIT_COLORS: Record<string, string> = {
@@ -67,7 +55,11 @@ const TRAIT_COLORS: Record<string, string> = {
   E: "#EC4899",
   A: "#10B981",
   N: "#F59E0B",
+  IN: "#06B6D4",
+  HY: "#F59E0B",
 };
+
+const LIKERT_MAX = 5;
 
 export function getQuestionText(question: Question, locale: Locale): string {
   switch (locale) {
@@ -104,13 +96,16 @@ export function getTraitLabel(trait: string, locale: Locale): string {
   }
 }
 
+export function getTraitColor(trait: string): string {
+  return TRAIT_COLORS[trait] || "#8B5CF6";
+}
+
 export function calculateScore(
   test: TestDefinition,
   answers: Record<string, number>
 ): ScoringResult {
-  const raw: RawScores = { O: 0, C: 0, E: 0, A: 0, N: 0 };
-
-  const traitCounts: Record<string, number> = { O: 0, C: 0, E: 0, A: 0, N: 0 };
+  const raw: ScoreMap = {};
+  const traitCounts: ScoreMap = {};
 
   for (const question of test.questions) {
     const userValue = answers[question.id];
@@ -118,30 +113,33 @@ export function calculateScore(
 
     let score = userValue;
     if (question.reverse) {
-      score = 6 - userValue;
+      score = LIKERT_MAX + 1 - userValue;
     }
 
-    if (raw[question.trait as keyof RawScores] !== undefined) {
-      raw[question.trait as keyof RawScores] += score;
-      traitCounts[question.trait]++;
+    if (raw[question.trait] === undefined) {
+      raw[question.trait] = 0;
+      traitCounts[question.trait] = 0;
     }
+    raw[question.trait] += score;
+    traitCounts[question.trait] += 1;
   }
 
-  const maxPossiblePerTrait = 5 * 10;
-  const percentages: PercentageScores = {
-    O: Math.round((raw.O / maxPossiblePerTrait) * 100),
-    C: Math.round((raw.C / maxPossiblePerTrait) * 100),
-    E: Math.round((raw.E / maxPossiblePerTrait) * 100),
-    A: Math.round((raw.A / maxPossiblePerTrait) * 100),
-    N: Math.round((raw.N / maxPossiblePerTrait) * 100),
-  };
+  const percentages: ScoreMap = {};
+  for (const trait of Object.keys(raw)) {
+    const maxPossible = LIKERT_MAX * (traitCounts[trait] || 1);
+    percentages[trait] = Math.round((raw[trait] / maxPossible) * 100);
+  }
 
-  const traits: TraitResult[] = ["O", "C", "E", "A", "N"].map((trait) => ({
+  const knownOrder = Object.keys(TRAIT_LABELS).filter((t) => raw[t] !== undefined);
+  const extraOrder = Object.keys(raw).filter((t) => !knownOrder.includes(t));
+  const orderedTraits = [...knownOrder, ...extraOrder];
+
+  const traits: TraitResult[] = orderedTraits.map((trait) => ({
     trait,
     label: getTraitLabel(trait, "en"),
-    score: raw[trait as keyof RawScores],
-    percentage: percentages[trait as keyof PercentageScores],
-    color: TRAIT_COLORS[trait],
+    score: raw[trait],
+    percentage: percentages[trait],
+    color: getTraitColor(trait),
   }));
 
   return { raw, percentages, traits };
