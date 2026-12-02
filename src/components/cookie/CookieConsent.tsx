@@ -15,6 +15,7 @@ export default function CookieConsent() {
 
   const saveConsent = (choice: ConsentChoice) => {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
+    window.dispatchEvent(new Event("psychtesthub-consent-change"));
     setIsVisible(false);
   };
 

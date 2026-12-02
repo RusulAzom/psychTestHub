@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import AnalyticsScripts from "@/components/analytics/AnalyticsScripts";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -54,6 +56,8 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.className} antialiased min-h-screen flex flex-col bg-white text-gray-900`}>
         {children}
+        <AnalyticsScripts />
+        <Analytics />
       </body>
     </html>
   );

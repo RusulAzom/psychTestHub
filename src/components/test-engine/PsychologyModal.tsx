@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { TestDefinition, Locale, ScoringResult, calculateScore, getTraitLabel, getTraitColor } from "@/lib/scoring";
+import { trackTestStart, trackTestComplete } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import bigFiveData from "@/data/test-definitions/big-five-ipip-50.json";
 
@@ -274,9 +275,21 @@ export default function PsychologyModal({
     }
   };
 
+  const handleStart = () => {
+    trackTestStart({ testId: test.id, testName: test.name, category: test.parentId });
+    setTestState("active");
+  };
+
   const handleSubmit = () => {
     setTestState("results");
     saveProgress();
+    const result = calculateScore(test, answers);
+    trackTestComplete({
+      testId: test.id,
+      testName: test.name,
+      category: test.parentId,
+      scores: result.percentages,
+    });
   };
 
   const handleRetake = () => {
@@ -320,7 +333,7 @@ export default function PsychologyModal({
 
         <div ref={contentRef} className="flex-1 overflow-y-auto scrollbar-none">
           {testState === "intro" && (
-            <IntroView locale={locale} config={config} onStart={() => setTestState("active")} />
+            <IntroView locale={locale} config={config} onStart={handleStart} />
           )}
 
           {testState === "active" && (
