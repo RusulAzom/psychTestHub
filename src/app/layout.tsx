@@ -13,7 +13,7 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://psychtesthub.vercel.app"),
+  metadataBase: new URL("https://psych-test-hub.vercel.app"),
   title: "PsychTestHub | Scientifically Validated Psychology Tests",
   description: "Discover yourself with free, scientifically validated psychology tests. Get instant, deep insights into your personality, attachment style, and dark traits with no registration required.",
   keywords: ["psychology tests", "personality test", "attachment style test", "big five personality", "ocean", "dark triad test", "free test", "no signup", "mental health self-assessment"],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PsychTestHub | Scientifically Validated Psychology Tests",
     description: "Discover yourself with free, scientifically validated psychology tests. Get instant, deep insights into your personality, attachment style, and dark traits with no registration required.",
-    url: "https://psychtesthub.vercel.app",
+    url: "https://psych-test-hub.vercel.app",
     siteName: "PsychTestHub",
     images: [
       {

@@ -7,7 +7,7 @@ import { psychologyTests } from "@/data/tests";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://psychtesthub.vercel.app"),
+  metadataBase: new URL("https://psych-test-hub.vercel.app"),
   title: "All Psychology Tests | Free, Scientific & No Signup | PsychTestHub",
   description: "Browse all free psychology tests on PsychTestHub. Take scientifically validated personality, relationship, and mental health assessments with instant results. Available in USA, Canada, Italy, Spain.",
   keywords: [
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "All Psychology Tests | Free, Scientific & No Signup | PsychTestHub",
     description: "Take free, scientifically validated psychology tests. Discover your personality, attachment style, and more. Instant results, no signup required. Available worldwide.",
-    url: "https://psychtesthub.vercel.app/test",
+    url: "https://psych-test-hub.vercel.app/test",
     siteName: "PsychTestHub",
     images: [
       {
