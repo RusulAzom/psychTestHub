@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export const CONSENT_STORAGE_KEY = "psychtesthub-cookie-consent";
@@ -17,10 +18,11 @@ export function hasAnalyticsConsent(): boolean {
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || process.env.NEXT_PUBLIC_FB_PIXEL_ID;
 
 export default function AnalyticsScripts() {
   const [consent, setConsent] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setConsent(hasAnalyticsConsent());
@@ -32,6 +34,29 @@ export default function AnalyticsScripts() {
       window.removeEventListener("storage", onChange);
     };
   }, []);
+
+  // Fire Meta Pixel PageView on initial load and every client-side navigation,
+  // but only after consent is given and the pixel is allowed to load.
+  useEffect(() => {
+    if (!consent || !META_PIXEL_ID) return;
+    let attempts = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const fire = () => {
+      try {
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "PageView");
+          return;
+        }
+      } catch {
+        // fbq not ready / blocked
+      }
+      if (attempts++ < 20) timer = setTimeout(fire, 150);
+    };
+    fire();
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [consent, pathname]);
 
   if (!consent) return null;
 
@@ -84,7 +109,7 @@ export default function AnalyticsScripts() {
             id="meta-pixel"
             strategy="afterInteractive"
             dangerouslySetInnerHTML={{
-              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${metaJson});fbq('track','PageView');`,
+              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${metaJson});`,
             }}
           />
           <noscript>
