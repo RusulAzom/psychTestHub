@@ -12,6 +12,8 @@ import Testimonials from "@/components/sections/Testimonials";
 import LatestArticles from "@/components/sections/LatestArticles";
 import FAQ from "@/components/sections/FAQ";
 import Newsletter from "@/components/sections/Newsletter";
+import CookieConsent from "@/components/cookie/CookieConsent";
+import ScrollToTopButton from "@/components/ui/ScrollToTopButton";
 
 export default function Home() {
   return (
@@ -56,6 +58,9 @@ export default function Home() {
 
       {/* Bottom Sticky Tab Navigation for Mobile */}
       <BottomNav />
+
+      <ScrollToTopButton />
+      <CookieConsent />
     </>
   );
 }

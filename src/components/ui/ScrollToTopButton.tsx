@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Button } from "./Button";
 
 interface ScrollToTopButtonProps {
   /** Optional custom className */
@@ -36,6 +35,7 @@ export const ScrollToTopButton: React.FC<ScrollToTopButtonProps> = ({
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     // Cleanup
     return () => {
@@ -46,7 +46,7 @@ export const ScrollToTopButton: React.FC<ScrollToTopButtonProps> = ({
   return (
     <button
       className={`
-        fixed bottom-6 right-6 z-50 
+        fixed bottom-24 right-6 z-[55] md:bottom-6
         ${showButton ? "visible" : "hidden"}
         ${!showButton ? "opacity-0" : ""}
         transition-all duration-300 
@@ -57,6 +57,7 @@ export const ScrollToTopButton: React.FC<ScrollToTopButtonProps> = ({
         transition-colors duration-200 
         ${className}
       `}
+      type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Scroll to top"
     >
@@ -72,7 +73,7 @@ export const ScrollToTopButton: React.FC<ScrollToTopButtonProps> = ({
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
-            d="M15 19l-7-7 7-7"
+            d="M5 15l7-7 7 7"
           />
         </svg>
       ) : null}
