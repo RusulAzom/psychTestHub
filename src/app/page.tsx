@@ -15,6 +15,8 @@ import Newsletter from "@/components/sections/Newsletter";
 import CookieConsent from "@/components/cookie/CookieConsent";
 import ScrollToTopButton from "@/components/ui/ScrollToTopButton";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <>

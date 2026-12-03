@@ -78,6 +78,26 @@ export const LatestArticles: React.FC = () => {
           ))}
         </div>
 
+        {/* View All CTA */}
+        <div className="mt-12 sm:mt-16 flex justify-center">
+          <Link
+            href="/blog"
+            className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-base font-bold text-white gradient-primary hover:shadow-lg hover:shadow-brand-purple/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <span>View All Articles</span>
+            <svg
+              className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </Link>
+        </div>
+
       </div>
     </section>
   );
