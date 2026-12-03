@@ -15,7 +15,7 @@ export const Hero: React.FC = () => {
 
   const goToAdhd = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.location.href = "/test/adhd";
+    window.location.href = "/test";
   };
 
   const getTestHref = (testId: string) => {
