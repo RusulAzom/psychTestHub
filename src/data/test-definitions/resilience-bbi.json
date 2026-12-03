@@ -1,0 +1,31 @@
+{
+  "RESILIENCE_BBI": {
+    "id": "RESILIENCE_BBI",
+    "parentId": "cat_careerWellness",
+    "name": "Resilience Test - Bounce Back Index",
+    "nameBN": "রেসিলিয়েন্স পরীক্ষা - বাউন্স ব্যাক ইনডেক্স",
+    "nameES": "Test de Resiliencia - Índice de Recuperación",
+    "nameIT": "Test di Resilienza - Indice di Ripresa",
+    "totalQuestions": 15,
+    "time": "4 minutes",
+    "source": "Bounce Back Index",
+    "description": "Measure your psychological resilience and capacity to recover from setbacks.",
+    "questions": [
+      { "id": "q1", "trait": "RESILIENCE", "reverse": false, "textEN": "I bounce back quickly after a setback.", "textES": "Me recupero rápido tras un revés.", "textIT": "Mi riprendo in fretta dopo un intoppo.", "textBN": "একটি বিপর্যয়ের পর আমি দ্রুত সেরে উঠি।" },
+      { "id": "q2", "trait": "RESILIENCE", "reverse": false, "textEN": "I stay positive during hard times.", "textES": "Me mantengo positivo en tiempos difíciles.", "textIT": "Rimango positivo nei momenti difficili.", "textBN": "কঠিন সময়ে আমি ইতিবাচক থাকি।" },
+      { "id": "q3", "trait": "RESILIENCE", "reverse": false, "textEN": "I adapt to change easily.", "textES": "Me adapto al cambio fácilmente.", "textIT": "Mi adatto facilmente al cambiamento.", "textBN": "আমি সহজেই পরিবর্তনে মানিয়ে নিই।" },
+      { "id": "q4", "trait": "RESILIENCE", "reverse": false, "textEN": "I ask for help when I need it.", "textES": "Pido ayuda cuando la necesito.", "textIT": "Chiedo aiuto quando ne ho bisogno.", "textBN": "প্রয়োজনে আমি সাহায্য চাই।" },
+      { "id": "q5", "trait": "RESILIENCE", "reverse": false, "textEN": "I learn from my failures.", "textES": "Aprendo de mis fracasos.", "textIT": "Imparo dai miei fallimenti.", "textBN": "আমি আমার ব্যর্থতা থেকে শিখি।" },
+      { "id": "q6", "trait": "RESILIENCE", "reverse": false, "textEN": "I keep going even when it is tough.", "textES": "Sigo adelante aunque sea difícil.", "textIT": "Continuo anche quando è dura.", "textBN": "কঠিন হলেও আমি চালিয়ে যাই।" },
+      { "id": "q7", "trait": "RESILIENCE", "reverse": false, "textEN": "I manage stress well.", "textES": "Manejo bien el estrés.", "textIT": "Gestisco bene lo stress.", "textBN": "আমি চাপ ভালো সামলাই।" },
+      { "id": "q8", "trait": "RESILIENCE", "reverse": false, "textEN": "I have a strong support network.", "textES": "Tengo una red de apoyo sólida.", "textIT": "Ho una solida rete di supporto.", "textBN": "আমার একটি শক্তিশালী সহায়তা নেটওয়ার্ক আছে।" },
+      { "id": "q9", "trait": "RESILIENCE", "reverse": false, "textEN": "I see setbacks as temporary.", "textES": "Veo los reveses como temporales.", "textIT": "Vedo gli intoppi come temporanei.", "textBN": "আমি বিপর্যয়কে সাময়িক হিসেবে দেখি।" },
+      { "id": "q10", "trait": "RESILIENCE", "reverse": false, "textEN": "I stay focused on my goals.", "textES": "Me mantengo enfocado en mis metas.", "textIT": "Rimango concentrato sui miei obiettivi.", "textBN": "আমি আমার লক্ষ্যে মনোযোগী থাকি।" },
+      { "id": "q11", "trait": "RESILIENCE", "reverse": false, "textEN": "I forgive myself for mistakes.", "textES": "Me perdono por los errores.", "textIT": "Mi perdono per gli errori.", "textBN": "আমি ভুলের জন্য নিজেকে ক্ষমা করি।" },
+      { "id": "q12", "trait": "RESILIENCE", "reverse": false, "textEN": "I find meaning in difficult experiences.", "textES": "Encuentro significado en experiencias difíciles.", "textIT": "Trovo significato nelle esperienze difficili.", "textBN": "কঠিন অভিজ্ঞতায় আমি অর্থ খুঁজি।" },
+      { "id": "q13", "trait": "RESILIENCE", "reverse": false, "textEN": "I take breaks to recharge.", "textES": "Me tomo descansos para recargar.", "textIT": "Faccio pause per ricaricarmi.", "textBN": "আমি পুনরুদ্ধারের জন্য বিরতি নিই।" },
+      { "id": "q14", "trait": "RESILIENCE", "reverse": false, "textEN": "I trust my ability to cope.", "textES": "Confío en mi capacidad para afrontar.", "textIT": "Mi fido della mia capacità di far fronte.", "textBN": "আমি আমার সামলানোর ক্ষমতায় বিশ্বাস করি।" },
+      { "id": "q15", "trait": "RESILIENCE", "reverse": false, "textEN": "I celebrate small wins.", "textES": " Celebro las pequeñas victorias.", "textIT": "Festeggio le piccole vittorie.", "textBN": "আমি ছোট জয়গুলো উদযাপন করি।" }
+    ]
+  }
+}

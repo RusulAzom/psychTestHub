@@ -19,12 +19,6 @@ export const Testimonials: React.FC = () => {
     ));
   };
 
-  const testCategoryColors = [
-    "bg-brand-purple-light text-brand-purple border-brand-purple/20",
-    "bg-brand-pink-light text-brand-pink border-brand-pink/20",
-    "bg-brand-teal-light text-brand-teal border-brand-teal/20",
-  ];
-
   return (
     <section className="w-full py-16 sm:py-20 bg-[#0F172A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -8,6 +8,9 @@ export interface Article {
   date: string;
   author: string;
   imageUrl?: string;
+  primary_test_name: string;
+  primary_test_url: string;
+  scientific_model: string;
 }
 
 export const articles: Article[] = [
@@ -20,6 +23,9 @@ export const articles: Article[] = [
     readTime: "6 min read",
     date: "July 24, 2026",
     author: "Dr. Evelyn Carter",
+    primary_test_name: "Attachment Style",
+    primary_test_url: "/test/attachment-style",
+    scientific_model: "ECR-R Model",
   },
   {
     id: "science-of-big-five",
@@ -30,6 +36,9 @@ export const articles: Article[] = [
     readTime: "8 min read",
     date: "July 20, 2026",
     author: "Prof. Thomas Lin",
+    primary_test_name: "Big Five Personality",
+    primary_test_url: "/test/big-five",
+    scientific_model: "OCEAN Model (IPIP-50)",
   },
   {
     id: "dark-triad-in-office",
@@ -40,5 +49,21 @@ export const articles: Article[] = [
     readTime: "5 min read",
     date: "July 15, 2026",
     author: "Dr. Evelyn Carter",
-  }
+    primary_test_name: "Dark Triad",
+    primary_test_url: "/test/dark-triad",
+    scientific_model: "SD3 Scale",
+  },
+  {
+    id: "discover-your-attachment-style",
+    slug: "discover-your-attachment-style",
+    title: "Discover Your Attachment Style: A Scientific Guide to Understanding Relationship Patterns",
+    description: "A scientific guide to understanding attachment styles, their impact on relationships, and how to take the free PsychTestHub assessment for personal insights.",
+    category: "Relationships",
+    readTime: "7 min read",
+    date: "December 4, 2026",
+    author: "PsychTestHub Content Team",
+    primary_test_name: "Attachment Style",
+    primary_test_url: "/test/attachment-style",
+    scientific_model: "ECR-R Model",
+  },
 ];

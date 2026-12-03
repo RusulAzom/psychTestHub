@@ -1,0 +1,31 @@
+{
+  "LOVE_LANGUAGE": {
+    "id": "LOVE_LANGUAGE",
+    "parentId": "cat_relationships",
+    "name": "Love Language Test - Chapman's 5 Languages",
+    "nameBN": "লাভ ল্যাঙ্গুয়েজ পরীক্ষা - চ্যাপম্যানের ৫ ভাষা",
+    "nameES": "Test de Lenguaje de Amor - Los 5 de Chapman",
+    "nameIT": "Test del Linguaggio d'Amore - I 5 di Chapman",
+    "totalQuestions": 15,
+    "time": "5 minutes",
+    "source": "Gary Chapman (1992)",
+    "description": "Discover how you give and receive love: Words of Affirmation, Quality Time, Gifts, Acts of Service, or Physical Touch.",
+    "questions": [
+      { "id": "q1", "trait": "WORDS", "reverse": false, "textEN": "Hearing my partner say \"I love you\" and receiving verbal compliments.", "textES": "Escuchar a mi pareja decir \"te amo\" y recibir cumplidos verbales.", "textIT": "Sentire il partner dire \"ti amo\" e ricevere complimenti verbali.", "textBN": "আমার সঙ্গীকে \"আমি তোমাকে ভালোবাসি\" বলতে শোনা এবং মৌখিক প্রশংসা পাওয়া।" },
+      { "id": "q2", "trait": "TIME", "reverse": false, "textEN": "Having my partner's undivided attention and spending quality time together.", "textES": "Tener la atención completa de mi pareja y pasar tiempo de calidad juntos.", "textIT": "Avere l'attenzione totale del partner e trascorrere tempo di qualità insieme.", "textBN": "আমার সঙ্গীর পূর্ণ মনোযোগ পাওয়া এবং একসাথে গুণগত সময় কাটানো।" },
+      { "id": "q3", "trait": "GIFTS", "reverse": false, "textEN": "Receiving a thoughtful gift that shows I was thought of.", "textES": "Recibir un regalo detallado que demuestre que pensaron en mí.", "textIT": "Ricevere un regalo premuroso che dimostri che hanno pensato a me.", "textBN": "একটি চিন্তাশীল উপহার পাওয়া যা দেখায় আমি মনে রাখা হয়েছিলাম।" },
+      { "id": "q4", "trait": "ACTS", "reverse": false, "textEN": "My partner doing something helpful or kind without being asked.", "textES": "Que mi pareja haga algo útil o amable sin que se lo pidan.", "textIT": "Il partner che fa qualcosa di utile o gentile senza che glielo si chieda.", "textBN": "আমার সঙ্গী না বলেই সাহায্যকর বা দয়ালু কিছু করা।" },
+      { "id": "q5", "trait": "TOUCH", "reverse": false, "textEN": "Holding hands, hugging, or other physical affection.", "textES": "Tomarse de la mano, abrazarse u otras muestras de afecto físico.", "textIT": "Tenersi per mano, abbracciarsi o altre manifestazioni di affetto fisico.", "textBN": "হাত ধরা, জড়িয়ে ধরা বা অন্যান্য শারীরিক স্নেহ।" },
+      { "id": "q6", "trait": "WORDS", "reverse": false, "textEN": "Hearing kind, encouraging words that build me up.", "textES": "Escuchar palabras amables y alentadoras que me animen.", "textIT": "Sentire parole gentili e incoraggianti che mi sostengano.", "textBN": "দয়ালু, উৎসাহব্যঞ্জক কথা শোনা যা আমাকে এগিয়ে নেয়।" },
+      { "id": "q7", "trait": "TIME", "reverse": false, "textEN": "Sharing an activity or conversation with my full attention on each other.", "textES": "Compartir una actividad o conversación con toda la atención puesta en el otro.", "textIT": "Condividere un'attività o una conversazione con tutta l'attenzione sull'altro.", "textBN": "একসাথে কোনো কাজ বা কথোপকথন ভাগ করা, একে অপরের প্রতি পূর্ণ মনোযোগ দিয়ে।" },
+      { "id": "q8", "trait": "GIFTS", "reverse": false, "textEN": "A small present or surprise that says \"I was thinking of you.\"", "textES": "Un pequeño regalo o sorpresa que diga \"estaba pensando en ti.\"", "textIT": "Un piccolo regalo o sorpresa che dice \"ti stavo pensando.\"", "textBN": "একটি ছোট উপহার বা অবাক করা জিনিস যা বলে \"আমি তোমার কথা ভাবছিলাম।\"" },
+      { "id": "q9", "trait": "ACTS", "reverse": false, "textEN": "My partner taking care of a chore or task to lighten my load.", "textES": "Que mi pareja se encargue de una tarea para aligerar mi carga.", "textIT": "Il partner che si occupa di una faccenda per alleggerire il mio carico.", "textBN": "আমার সঙ্গী আমার কাজ কমাতে একটি কাজ সামলানো।" },
+      { "id": "q10", "trait": "TOUCH", "reverse": false, "textEN": "A warm hug or sitting close together.", "textES": "Un abrazo cálido o sentarse muy juntos.", "textIT": "Un abbraccio caloroso o sedersi vicini.", "textBN": "একটি উষ্ণ আলিঙ্গন বা একসাথে কাছে বসা।" },
+      { "id": "q11", "trait": "WORDS", "reverse": false, "textEN": "My partner telling me they appreciate me and what I do.", "textES": "Que mi pareja me diga que me valora a mí y lo que hago.", "textIT": "Il partner che mi dice che mi apprezza e ciò che faccio.", "textBN": "আমার সঙ্গী আমাকে এবং আমি যা করি তার প্রশংসা করা।" },
+      { "id": "q12", "trait": "TIME", "reverse": false, "textEN": "Planning a date or outing with just the two of us.", "textES": "Planear una cita o salida solo nosotros dos.", "textIT": "Organizzare un appuntamento o un'uscita solo noi due.", "textBN": "শুধু আমাদের দুজনের জন্য একটি তারিখ বা ঘোরার পরিকল্পনা।" },
+      { "id": "q13", "trait": "GIFTS", "reverse": false, "textEN": "Being given something that shows effort and thoughtfulness.", "textES": "Que me den algo que muestre esfuerzo y consideración.", "textIT": "Ricevere qualcosa che mostri impegno e premura.", "textBN": "এমন কিছু পাওয়া যা প্রচেষ্টা ও যত্ন দেখায়।" },
+      { "id": "q14", "trait": "ACTS", "reverse": false, "textEN": "My partner helping me with something practical or a problem.", "textES": "Que mi pareja me ayude con algo práctico o un problema.", "textIT": "Il partner che mi aiuta con qualcosa di pratico o un problema.", "textBN": "আমার সঙ্গী কোনো ব্যবহারিক বিষয় বা সমস্যায় আমাকে সাহায্য করা।" },
+      { "id": "q15", "trait": "TOUCH", "reverse": false, "textEN": "Physical closeness like a hand on my shoulder or a kiss.", "textES": "Cercanía física como una mano en mi hombro o un beso.", "textIT": "Vicinanza fisica come una mano sulla spalla o un bacio.", "textBN": "শারীরিক নৈকট্য যেমন কাঁধে হাত বা চুমু।" }
+    ]
+  }
+}

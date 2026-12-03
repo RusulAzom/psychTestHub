@@ -25,6 +25,19 @@ interface TestSearchProps {
 const getTestHref = (testId: string) => {
   if (testId === "big-five") return "/test/big-five";
   if (testId === "adhd") return "/test/adhd";
+  if (testId === "attachment-style") return "/test/attachment-style";
+  if (testId === "anxiety-gad7") return "/test/anxiety-gad7";
+  if (testId === "love-language") return "/test/love-language";
+  if (testId === "dark-triad") return "/test/dark-triad";
+  if (testId === "depression") return "/test/depression";
+  if (testId === "stress") return "/test/stress";
+  if (testId === "iq") return "/test/iq";
+  if (testId === "career") return "/test/career";
+  if (testId === "self-esteem") return "/test/self-esteem";
+  if (testId === "emotional-intelligence") return "/test/emotional-intelligence";
+  if (testId === "communication") return "/test/communication";
+  if (testId === "resilience") return "/test/resilience";
+  if (testId === "creativity") return "/test/creativity";
   return `#${testId}`;
 };
 

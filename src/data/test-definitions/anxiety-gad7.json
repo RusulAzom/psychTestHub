@@ -1,0 +1,23 @@
+{
+  "ANXIETY_GAD7": {
+    "id": "ANXIETY_GAD7",
+    "parentId": "cat_careerWellness",
+    "name": "Anxiety Test - GAD-7",
+    "nameBN": "উদ্বেগ পরীক্ষা - GAD-7",
+    "nameES": "Test de Ansiedad - GAD-7",
+    "nameIT": "Test dell'Ansia - GAD-7",
+    "totalQuestions": 7,
+    "time": "3 minutes",
+    "source": "Spitzer, Kroenke, Williams and Löwe (2006)",
+    "description": "A clinically validated self-assessment tool used by medical professionals to measure generalized anxiety severity over the past two weeks.",
+    "questions": [
+      { "id": "q1", "trait": "GAD", "reverse": false, "textEN": "Feeling nervous, anxious, or on edge.", "textES": "Sentirse nervioso, ansioso o al límite.", "textIT": "Sentirsi nervoso, ansioso o al limite.", "textBN": "নার্ভাস, উদ্বিগ্ন বা প্রান্তে থাকা।" },
+      { "id": "q2", "trait": "GAD", "reverse": false, "textEN": "Not being able to stop or control worrying.", "textES": "No poder dejar de preocuparse o controlar la preocupación.", "textIT": "Non riuscire a smettere o controllare la preoccupazione.", "textBN": "চিন্তা বন্ধ করতে বা নিয়ন্ত্রণ করতে না পারা।" },
+      { "id": "q3", "trait": "GAD", "reverse": false, "textEN": "Worrying too much about different things.", "textES": "Preocuparse demasiado por diferentes cosas.", "textIT": "Preoccuparsi troppo per cose diverse.", "textBN": "বিভিন্ন বিষয় নিয়ে খুব বেশি চিন্তা করা।" },
+      { "id": "q4", "trait": "GAD", "reverse": false, "textEN": "Trouble relaxing.", "textES": "Dificultad para relajarse.", "textIT": "Difficoltà a rilassarsi.", "textBN": "আরাম করতে সমস্যা।" },
+      { "id": "q5", "trait": "GAD", "reverse": false, "textEN": "Being so restless that it is hard to sit still.", "textES": "Estar tan inquieto que es difícil quedarse quieto.", "textIT": "Essere così irrequieto da non riuscire a stare fermo.", "textBN": "এত অস্থির থাকা যে স্থির থাকা কঠিন।" },
+      { "id": "q6", "trait": "GAD", "reverse": false, "textEN": "Becoming easily annoyed or irritable.", "textES": "Irritarse o molestarse con facilidad.", "textIT": "Irritarsi o infastidirsi facilmente.", "textBN": "সহজেই বিরক্ত বা রাগী হয়ে ওঠা।" },
+      { "id": "q7", "trait": "GAD", "reverse": false, "textEN": "Feeling afraid, as if something awful might happen.", "textES": "Sentir miedo, como si algo terrible pudiera pasar.", "textIT": "Sentire paura, come se stesse per accadere qualcosa di terribile.", "textBN": "ভয় অনুভব করা, যেন কিছু ভয়ানক ঘটতে চলেছে।" }
+    ]
+  }
+}

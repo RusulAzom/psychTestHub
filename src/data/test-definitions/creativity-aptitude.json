@@ -1,0 +1,38 @@
+{
+  "CREATIVITY_APTITUDE": {
+    "id": "CREATIVITY_APTITUDE",
+    "parentId": "cat_personality",
+    "name": "Creativity Test - Creative Aptitude",
+    "nameBN": "ক্রিয়েটিভিটি পরীক্ষা - সৃজনশীল দক্ষতা",
+    "nameES": "Test de Creatividad - Aptitud Creativa",
+    "nameIT": "Test di Creatività - Attitudine Creativa",
+    "totalQuestions": 22,
+    "time": "8 minutes",
+    "source": "Creative Aptitude Model",
+    "description": "Assess divergent thinking, originality, and idea generation ability.",
+    "questions": [
+      { "id": "q1", "trait": "DIVERGENT", "reverse": false, "textEN": "I often think of many uses for one object.", "textES": "A menudo pienso en muchos usos para un objeto.", "textIT": "Spesso penso a molti usi per un oggetto.", "textBN": "আমি প্রায়ই একটি বস্তুর অনেক ব্যবহার ভাবি।" },
+      { "id": "q2", "trait": "ORIGINAL", "reverse": false, "textEN": "I come up with unusual ideas.", "textES": "Se me ocurren ideas inusuales.", "textIT": "Mi vengono idee insolite.", "textBN": "আমার অসাধারণ ধারণা আসে।" },
+      { "id": "q3", "trait": "IDEATION", "reverse": false, "textEN": "I brainstorm many solutions quickly.", "textES": "Genero muchas soluciones rápidamente.", "textIT": "Genero molte soluzioni rapidamente.", "textBN": "আমি দ্রুত অনেক সমাধান বের করি।" },
+      { "id": "q4", "trait": "DIVERGENT", "reverse": false, "textEN": "I see connections between unrelated things.", "textES": "Veo conexiones entre cosas no relacionadas.", "textIT": "Vedo connessioni tra cose non correlate.", "textBN": "আমি অসম্পর্কিত জিনিসের মধ্যে সংযোগ দেখি।" },
+      { "id": "q5", "trait": "ORIGINAL", "reverse": false, "textEN": "I challenge assumptions.", "textES": "Cuestiono suposiciones.", "textIT": "Metto in discussione le supposizioni.", "textBN": "আমি অনুমানকে চ্যালেঞ্জ করি।" },
+      { "id": "q6", "trait": "IDEATION", "reverse": false, "textEN": "I enjoy creative writing or art.", "textES": "Disfruto la escritura creativa o el arte.", "textIT": "Mi piace la scrittura creativa o l'arte.", "textBN": "আমি সৃজনশীল লেখা বা শিল্প উপভোগ করি।" },
+      { "id": "q7", "trait": "DIVERGENT", "reverse": false, "textEN": "I explore multiple options before deciding.", "textES": "Exploro múltiples opciones antes de decidir.", "textIT": "Esploro più opzioni prima di decidere.", "textBN": "সিদ্ধান্তের আগে আমি একাধিক বিকল্প দেখি।" },
+      { "id": "q8", "trait": "ORIGINAL", "reverse": false, "textEN": "I am not afraid to be different.", "textES": "No tengo miedo de ser diferente.", "textIT": "Non ho paura di essere diverso.", "textBN": "আমি আলাদা হতে ভয় পাই না।" },
+      { "id": "q9", "trait": "IDEATION", "reverse": false, "textEN": "I combine ideas in new ways.", "textES": "Combino ideas de nuevas formas.", "textIT": "Combino idee in modi nuovi.", "textBN": "আমি নতুন উপায়ে ধারণা একত্র করি।" },
+      { "id": "q10", "trait": "DIVERGENT", "reverse": false, "textEN": "I ask 'what if' questions.", "textES": "Hago preguntas '¿y si...?'.", "textIT": "Faccio domande 'e se...'.", "textBN": "আমি 'যদি' প্রশ্ন করি।" },
+      { "id": "q11", "trait": "ORIGINAL", "reverse": false, "textEN": "I prefer novel solutions over tried ones.", "textES": "Prefiero soluciones novedosas a las probadas.", "textIT": "Preferisco soluzioni nuove a quelle collaudate.", "textBN": "আমি পরীক্ষিতের চেয়ে নতুন সমাধান পছন্দ করি।" },
+      { "id": "q12", "trait": "IDEATION", "reverse": false, "textEN": "I sketch or draft ideas.", "textES": "Boceto o esbozo ideas.", "textIT": "Schizzo o abbozzo idee.", "textBN": "আমি ধারণা লিখি বা আঁকি।" },
+      { "id": "q13", "trait": "DIVERGENT", "reverse": false, "textEN": "I look at problems from many angles.", "textES": "Miro problemas desde muchos ángulos.", "textIT": "Guardo i problemi da molte angolazioni.", "textBN": "আমি সমস্যাকে অনেক দিক থেকে দেখি।" },
+      { "id": "q14", "trait": "ORIGINAL", "reverse": false, "textEN": "I break rules when they limit creativity.", "textES": "Rompo reglas cuando limitan la creatividad.", "textIT": "Rompo le regole quando limitano la creatività.", "textBN": "সৃজনশীলতা সীমিত করলে আমি নিয়ম ভাঙি।" },
+      { "id": "q15", "trait": "IDEATION", "reverse": false, "textEN": "I generate many ideas in a short time.", "textES": "Genero muchas ideas en poco tiempo.", "textIT": "Genero molte idee in poco tempo.", "textBN": "আমি অল্প সময়ে অনেক ধারণা তৈরি করি।" },
+      { "id": "q16", "trait": "DIVERGENT", "reverse": false, "textEN": "I enjoy open-ended problems.", "textES": "Disfruto problemas abiertos.", "textIT": "Mi piacciono i problemi aperti.", "textBN": "আমি খোলা সমস্যা উপভোগ করি।" },
+      { "id": "q17", "trait": "ORIGINAL", "reverse": false, "textEN": "I trust my intuition.", "textES": "Confío en mi intuición.", "textIT": "Mi fido della mia intuizione.", "textBN": "আমি আমার অন্তর্দৃষ্টিতে বিশ্বাস করি।" },
+      { "id": "q18", "trait": "IDEATION", "reverse": false, "textEN": "I remix existing ideas.", "textES": "Mezclo ideas existentes.", "textIT": "Rimiscio idee esistenti.", "textBN": "আমি বিদ্যমান ধারণা পুনর্মিশ্রিত করি।" },
+      { "id": "q19", "trait": "DIVERGENT", "reverse": false, "textEN": "I avoid premature judgment of ideas.", "textES": "Evito juzgar ideas prematuramente.", "textIT": "Evito di giudicare prematuramente le idee.", "textBN": "আমি ধারণার তাড়াহুড়ো বিচার এড়াই।" },
+      { "id": "q20", "trait": "ORIGINAL", "reverse": false, "textEN": "I make unexpected analogies.", "textES": "Hago analogías inesperadas.", "textIT": "Faccio analogie inaspettate.", "textBN": "আমি অপ্রত্যাশিত তুলনা করি।" },
+      { "id": "q21", "trait": "IDEATION", "reverse": false, "textEN": "I build on others' ideas.", "textES": "Construyo sobre ideas de otros.", "textIT": "Costruisco sulle idee degli altri.", "textBN": "আমি অন্যদের ধারণার উপর তৈরি করি।" },
+      { "id": "q22", "trait": "DIVERGENT", "reverse": false, "textEN": "I tolerate ambiguity well.", "textES": "Tolero bien la ambigüedad.", "textIT": "Tolero bene l'ambiguità.", "textBN": "আমি অস্পষ্টতা ভালো সহ্য করি।" }
+    ]
+  }
+}

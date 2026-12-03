@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ locale: controlledLocale, onLoca
 
         {/* Desktop Navigation Links (Center) */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-1 text-sm lg:text-base font-semibold text-[#94A3B8]">
-          <Link href="#" className="px-4 py-2 rounded-full hover:text-white hover:bg-white/10 transition-all duration-200">
+          <Link href="/" className="px-4 py-2 rounded-full hover:text-white hover:bg-white/10 transition-all duration-200">
             {t.home}
           </Link>
 
@@ -129,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({ locale: controlledLocale, onLoca
             </div>
           </div>
 
-          <Link href="#" className="px-4 py-2 rounded-full hover:text-white hover:bg-white/10 transition-all duration-200">
+          <Link href="/blog" className="px-4 py-2 rounded-full hover:text-white hover:bg-white/10 transition-all duration-200">
             {t.articles}
           </Link>
           <Link href="#" className="px-4 py-2 rounded-full hover:text-white hover:bg-white/10 transition-all duration-200">

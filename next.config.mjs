@@ -5,6 +5,12 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   reactStrictMode: true,
+  experimental: {
+    outputFileTracingIncludes: {
+      "/blog/**": ["./articles/**/*.md"],
+      "/sitemap.xml": ["./articles/**/*.md"],
+    },
+  },
 };
 
 export default nextConfig;

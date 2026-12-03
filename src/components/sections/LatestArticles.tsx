@@ -1,22 +1,12 @@
 import React from "react";
 import { translations } from "@/data/translations";
-import { articles } from "@/data/articles";
+import { getAllArticles } from "@/lib/articles";
 import { Card } from "@/components/ui/Card";
 import Link from "next/link";
 
 export const LatestArticles: React.FC = () => {
   const t = translations.en.articlesSec;
-
-  const getCategoryColor = (category: string) => {
-    switch (category.toLowerCase()) {
-      case "personality":
-        return "text-brand-purple bg-brand-purple-light border-brand-purple/10";
-      case "relationships":
-        return "text-brand-pink bg-brand-pink-light border-brand-pink/10";
-      default:
-        return "text-brand-teal bg-brand-teal-light border-brand-teal/10";
-    }
-  };
+  const articles = getAllArticles().slice(0, 3);
 
   return (
     <section className="w-full py-16 bg-[#0F172A] border-y border-white/10">
@@ -33,7 +23,7 @@ export const LatestArticles: React.FC = () => {
             </p>
           </div>
           
-          <Link href="#" className="inline-flex items-center gap-1 text-sm font-bold text-brand-purple hover:text-brand-pink-dark hover:underline transition-all">
+          <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-bold text-brand-purple hover:text-brand-pink-dark hover:underline transition-all">
             <span>View All Articles</span>
             <span>→</span>
           </Link>
@@ -43,7 +33,7 @@ export const LatestArticles: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {articles.map((article) => (
             <Card
-              key={article.id}
+              key={article.slug}
               hoverable
               padding="md"
               className="card-dark flex flex-col h-full relative group/card"
@@ -79,7 +69,7 @@ export const LatestArticles: React.FC = () => {
                   </div>
                 </div>
                 
-                <Link href="#" className="inline-flex items-center text-xs font-bold text-brand-purple group-hover/card:text-brand-purple-dark group-hover/card:underline transition-colors gap-0.5">
+                <Link href={`/blog/${article.slug}`} className="inline-flex items-center text-xs font-bold text-brand-purple group-hover/card:text-brand-purple-dark group-hover/card:underline transition-colors gap-0.5">
                   <span>{t.readMore}</span>
                   <span>→</span>
                 </Link>

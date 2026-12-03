@@ -1,0 +1,36 @@
+{
+  "IQ_COGNITIVE": {
+    "id": "IQ_COGNITIVE",
+    "parentId": "cat_personality",
+    "name": "IQ Test - Cognitive Ability",
+    "nameBN": "IQ পরীক্ষা - জ্ঞানীয় ক্ষমতা",
+    "nameES": "Test de IQ - Capacidad Cognitiva",
+    "nameIT": "Test del QI - Capacità Cognitiva",
+    "totalQuestions": 20,
+    "time": "12 minutes",
+    "source": "Progressive Matrices and Arithmetic Reasoning",
+    "description": "Quick cognitive assessment covering logic, pattern recognition, and arithmetic reasoning.",
+    "questions": [
+      { "id": "q1", "trait": "NUM", "reverse": false, "textEN": "What number comes next: 2, 4, 8, 16, ...?", "textES": "¿Qué número sigue: 2, 4, 8, 16, ...?", "textIT": "Quale numero segue: 2, 4, 8, 16, ...?", "textBN": "পরবর্তী সংখ্যা কী: 2, 4, 8, 16, ...?" },
+      { "id": "q2", "trait": "VER", "reverse": false, "textEN": "Which word is the opposite of 'expand'?", "textES": "¿Qué palabra es lo opuesto de 'expandir'?", "textIT": "Quale parola è l'opposto di 'espandere'?", "textBN": "'প্রসারিত' এর বিপরীত শব্দ কোনটি?" },
+      { "id": "q3", "trait": "LOG", "reverse": false, "textEN": "Which shape does not belong: circle, square, triangle, cube?", "textES": "¿Qué forma no pertenece: círculo, cuadrado, triángulo, cubo?", "textIT": "Quale forma non appartiene: cerchio, quadrato, triangolo, cubo?", "textBN": "কোন আকারটি অন্য থেকে আলাদা: বৃত্ত, বর্গ, ত্রিভুজ, ঘনক?" },
+      { "id": "q4", "trait": "NUM", "reverse": false, "textEN": "What is 15% of 200?", "textES": "¿Cuánto es el 15% de 200?", "textIT": "Quanto è il 15% di 200?", "textBN": "200 এর 15% কত?" },
+      { "id": "q5", "trait": "VER", "reverse": false, "textEN": "Which word does not belong: rose, tulip, oak, daisy?", "textES": "¿Qué palabra no pertenece: rosa, tulipán, roble, margarita?", "textIT": "Quale parola non appartiene: rosa, tulipano, quercia, margherita?", "textBN": "কোন শব্দটি অন্য থেকে আলাদা: গোলাপ, টিউলিপ, ওক, ডেইজি?" },
+      { "id": "q6", "trait": "LOG", "reverse": false, "textEN": "If all A are B, and all B are C, then all A are ...?", "textES": "Si todos los A son B, y todos los B son C, entonces todos los A son ...?", "textIT": "Se tutti gli A sono B, e tutti i B sono C, allora tutti gli A sono ...?", "textBN": "যদি সব A হয় B, এবং সব B হয় C, তবে সব A হয় ...?" },
+      { "id": "q7", "trait": "NUM", "reverse": false, "textEN": "What number comes next: 1, 1, 2, 3, 5, 8, ...?", "textES": "¿Qué número sigue: 1, 1, 2, 3, 5, 8, ...?", "textIT": "Quale numero segue: 1, 1, 2, 3, 5, 8, ...?", "textBN": "পরবর্তী সংখ্যা কী: 1, 1, 2, 3, 5, 8, ...?" },
+      { "id": "q8", "trait": "VER", "reverse": false, "textEN": "Which word is closest in meaning to 'abundant'?", "textES": "¿Qué palabra es más cercana en significado a 'abundante'?", "textIT": "Quale parola è più vicina nel significato a 'abbondante'?", "textBN": "'প্রচুর' এর সাথে কোন শব্দের অর্থ সবচেয়ে কাছাকাছি?" },
+      { "id": "q9", "trait": "LOG", "reverse": false, "textEN": "Which number is missing: 3, 6, 9, __, 15?", "textES": "¿Qué número falta: 3, 6, 9, __, 15?", "textIT": "Quale numero manca: 3, 6, 9, __, 15?", "textBN": "কোন সংখ্যাটি অনুপস্থিত: 3, 6, 9, __, 15?" },
+      { "id": "q10", "trait": "NUM", "reverse": false, "textEN": "A shirt costs $40 and is 25% off. What is the sale price?", "textES": "Una camisa cuesta $40 y tiene 25% de descuento. ¿Cuál es el precio?", "textIT": "Una camicia costa $40 ed è scontata del 25%. Qual è il prezzo?", "textBN": "একটি শার্টের দাম $40 এবং 25% ছাড়। বিক্রয় মূল্য কত?" },
+      { "id": "q11", "trait": "VER", "reverse": false, "textEN": "Which word is a synonym for 'scarce'?", "textES": "¿Qué palabra es sinónimo de 'escaso'?", "textIT": "Quale parola è sinonimo di 'scarso'?", "textBN": "'বিরল' এর সমার্থক শব্দ কোনটি?" },
+      { "id": "q12", "trait": "LOG", "reverse": false, "textEN": "Which comes next in the pattern: A, C, E, G, ...?", "textES": "¿Qué sigue en el patrón: A, C, E, G, ...?", "textIT": "Cosa segue nello schema: A, C, E, G, ...?", "textBN": "প্যাটার্নে পরবর্তী কোনটি: A, C, E, G, ...?" },
+      { "id": "q13", "trait": "NUM", "reverse": false, "textEN": "What is the square root of 144?", "textES": "¿Cuál es la raíz cuadrada de 144?", "textIT": "Qual è la radice quadrata di 144?", "textBN": "144 এর বর্গমূল কত?" },
+      { "id": "q14", "trait": "VER", "reverse": false, "textEN": "Which word does not belong: hammer, saw, drill, knife?", "textES": "¿Qué palabra no pertenece: martillo, sierra, taladro, cuchillo?", "textIT": "Quale parola non appartiene: martello, sega, trapano, coltello?", "textBN": "কোন শব্দটি অন্য থেকে আলাদা: হাতুড়ি, করাত, ড্রিল, ছুরি?" },
+      { "id": "q15", "trait": "LOG", "reverse": false, "textEN": "Which shape comes next: circle, square, triangle, circle, square, ...?", "textES": "¿Qué forma sigue: círculo, cuadrado, triángulo, círculo, cuadrado, ...?", "textIT": "Quale forma segue: cerchio, quadrato, triangolo, cerchio, quadrato, ...?", "textBN": "কোন আকারটি আসে: বৃত্ত, বর্গ, ত্রিভুজ, বৃত্ত, বর্গ, ...?" },
+      { "id": "q16", "trait": "NUM", "reverse": false, "textEN": "What number comes next: 5, 10, 20, 40, ...?", "textES": "¿Qué número sigue: 5, 10, 20, 40, ...?", "textIT": "Quale numero segue: 5, 10, 20, 40, ...?", "textBN": "পরবর্তী সংখ্যা কী: 5, 10, 20, 40, ...?" },
+      { "id": "q17", "trait": "VER", "reverse": false, "textEN": "Which word is the opposite of 'ancient'?", "textES": "¿Qué palabra es lo opuesto de 'antiguo'?", "textIT": "Quale parola è l'opposto di 'antico'?", "textBN": "'প্রাচীন' এর বিপরীত শব্দ কোনটি?" },
+      { "id": "q18", "trait": "LOG", "reverse": false, "textEN": "If today is Monday, what day is it in 3 days?", "textES": "Si hoy es lunes, ¿qué día será en 3 días?", "textIT": "Se oggi è lunedì, che giorno sarà tra 3 giorni?", "textBN": "যদি আজ সোমবার, 3 দিন পরে কোন বার?" },
+      { "id": "q19", "trait": "NUM", "reverse": false, "textEN": "What is 7 multiplied by 8?", "textES": "¿Cuánto es 7 multiplicado por 8?", "textIT": "Quanto fa 7 moltiplicato per 8?", "textBN": "৭ কে ৮ দিয়ে গুণ করলে কত হয়?" },
+      { "id": "q20", "trait": "VER", "reverse": false, "textEN": "Which word is closest in meaning to 'meticulous'?", "textES": "¿Qué palabra es más cercana en significado a 'meticuloso'?", "textIT": "Quale parola è più vicina nel significato a 'meticoloso'?", "textBN": "'অত্যন্ত যত্নশীল' এর সাথে কোন শব্দের অর্থ সবচেয়ে কাছাকাছি?" }
+    ]
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "DARKTRIAD_SD3": {
+    "id": "DARKTRIAD_SD3",
+    "parentId": "cat_minddark",
+    "name": "Dark Triad SD3 Scale",
+    "nameBN": "Dark Triad SD3 Scale",
+    "nameES": "Escala SD3 Triada Oscura",
+    "nameIT": "Scala SD3 Triade Oscura",
+    "totalQuestions": 27,
+    "time": "5-7 minutes",
+    "source": "Jones and Paulhus (2014)",
+    "description": "Explore the dark side",
+    "questions": [
+      {
+        "id": "q1",
+        "trait": "NARCISSISM",
+        "reverse": false,
+        "textEN": "I insist upon getting the respect I deserve.",
+        "textES": "Exijo que me respeten como merezco.",
+        "textIT": "Ritengo di meritare rispetto.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q2",
+        "trait": "NARCISSISM",
+        "reverse": true,
+        "textEN": "I often find myself wishing I could be the center of attention.",
+        "textES": "A menudo me encuentro deseando ser el centro de atención.",
+        "textIT": "Spesso mi trovo desiderando essere il centro dell'attenzione.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q3",
+        "trait": "NARCISSISM",
+        "reverse": false,
+        "textEN": "I want other people to admire me.",
+        "textES": "Quiero que las personas me admiren.",
+        "textIT": "Voglio che le persone miamino.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q4",
+        "trait": "PSYCHOPATHY",
+        "reverse": true,
+        "textEN": "I tend to be a humble person.",
+        "textES": "Soy una persona humilde.",
+        "textIT": "Sono una persona umile.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q5",
+        "trait": "NARCISSISM",
+        "reverse": false,
+        "textEN": "I insist upon getting the respect I deserve.",
+        "textES": "Exijo que me respeten como merezco.",
+        "textIT": "Ritengo di meritare rispetto.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q6",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": false,
+        "textEN": "I have used people to get what I wanted.",
+        "textES": "He usado personas para obtener lo que quería.",
+        "textIT": "Ho usato persone per ottenere ciò che volevo.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q7",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": true,
+        "textEN": "It is not wise to tell your secrets to anyone.",
+        "textES": "No es sabio decir tus secretos a cualquiera.",
+        "textIT": "Non è saggio dire i segreti a chiunque.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q8",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": false,
+        "textEN": "I have never hurt anyone.",
+        "textES": "Nunca he herido a nadie.",
+        "textIT": "Non ho mai ferito nessuno.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q9",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": true,
+        "textEN": "I have used lies to get out of trouble.",
+        "textES": "He usado mentiras para salir de problemas.",
+        "textIT": "Ho usato bugie per uscire dai guai.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q10",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": false,
+        "textEN": "I calculate my moves carefully before making them.",
+        "textES": "Calculo mis movimientos con anticipación.",
+        "textIT": "Calcolo i miei movimenti prima di farli.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q11",
+        "trait": "PSYCHOPATHY",
+        "reverse": false,
+        "textEN": "I often think about hurting people.",
+        "textES": "A menudo pienso lastimar a personas.",
+        "textIT": "Spesso penso a ferire le persone.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q12",
+        "trait": "PSYCHOPATHY",
+        "reverse": true,
+        "textEN": "I am concerned about the well-being of my victims.",
+        "textES": "Me preocupo por el bienestar de mis víctimas.",
+        "textIT": "Mi preoccupo del benessere delle mie vittime.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q13",
+        "trait": "PSYCHOPATHY",
+        "reverse": false,
+        "textEN": "I enjoy seeing others suffer.",
+        "textES": "Disfruto viendo a otros sufrir.",
+        "textIT": "Mi godo nel vedere altri soffrire.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q14",
+        "trait": "PSYCHOPATHY",
+        "reverse": true,
+        "textEN": "I feel bad when I do something wrong.",
+        "textES": "Me siento mal cuando hago algo mal.",
+        "textIT": "Mi sento male quando faccio qualcosa di sbagliato.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q15",
+        "trait": "PSYCHOPATHY",
+        "reverse": false,
+        "textEN": "I do not feel guilty when I do something bad.",
+        "textES": "No me siento culpable cuando hago algo malo.",
+        "textIT": "Non mi sento colpevole quando faccio qualcosa di male.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q16",
+        "trait": "NARCISSISM",
+        "reverse": false,
+        "textEN": "I expect people to do what I say.",
+        "textES": "Espero que la gente haga lo que digo.",
+        "textIT": "Mi aspetto che le persone facciano ciò che dico.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q17",
+        "trait": "NARCISSISM",
+        "reverse": true,
+        "textEN": "I usually insist on having my own way.",
+        "textES": "Suelvo insistir en tener mi propio modo.",
+        "textIT": "Di solito insisto nel avere il mio modo.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q18",
+        "trait": "NARCISSISM",
+        "reverse": false,
+        "textEN": "I can usually persuade people to do what I want.",
+        "textES": "Puedo persuadir normalmente a la gente para hacer lo que quiero.",
+        "textIT": "Di solito posso persuadere le persone a fare ciò che voglio.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q19",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": false,
+        "textEN": "I am good at manipulating people.",
+        "textES": "Soy bueno manipulando a las personas.",
+        "textIT": "Sono bravo a manipolare le persone.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q20",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": true,
+        "textEN": "I have never broken a law.",
+        "textES": "Nunca he roto una ley.",
+        "textIT": "Non ho mai rotto una legge.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q21",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": false,
+        "textEN": "I know that I am smarter than most people.",
+        "textES": "Sé que soy más inteligente que la mayoría de las personas.",
+        "textIT": "So che sono più intelligente della maggior parte delle personas.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q22",
+        "trait": "PSYCHOPATHY",
+        "reverse": false,
+        "textEN": "I get into fights easily.",
+        "textES": "Me meto en peleas fácilmente.",
+        "textIT": "Mi lamento fácilmente.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q23",
+        "trait": "PSYCHOPATHY",
+        "reverse": true,
+        "textEN": "I have never been in a physical fight.",
+        "textES": "Nunca he estado en una pelea física.",
+        "textIT": "Non sono mai stato in una lotta fisica.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q24",
+        "trait": "PSYCHOPATHY",
+        "reverse": false,
+        "textEN": "I lack remorse when I hurt someone.",
+        "textES": "Falta de remordimientos cuando hago daño a alguien.",
+        "textIT": "Manca di rimorso quando faccio male a qualcuno.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q25",
+        "trait": "NARCISSISM",
+        "reverse": false,
+        "textEN": "I insist upon getting the respect I deserve.",
+        "textES": "Exijo que me respeten como merezco.",
+        "textIT": "Ritengo di meritare rispetto.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q26",
+        "trait": "NARCISSISM",
+        "reverse": true,
+        "textEN": "I am often jealous of others.",
+        "textES": "A menudo soy celoso de los demás.",
+        "textIT": "Spesso sono invidioso degli altri.",
+        "textBN": "bn text"
+      },
+      {
+        "id": "q27",
+        "trait": "MACHIAVELLIANISM",
+        "reverse": false,
+        "textEN": "I know that I am smarter than most people.",
+        "textES": "Sé que soy más inteligente que la mayoría de las personas.",
+        "textIT": "So che sono più intelligente della maggior parte delle personas.",
+        "textBN": "bn text"
+      }
+    ]
+  }
+}

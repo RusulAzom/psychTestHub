@@ -3,7 +3,7 @@ export const translations = {
     nav: {
       home: "Home",
       allTests: "All Tests",
-      articles: "Articles",
+      articles: "Blog",
       about: "About",
       takeTestNow: "Take a Test Now",
       exploreByCategory: "Explore by Category",
@@ -175,7 +175,7 @@ export const translations = {
           links: [
             { text: "About Us", href: "#" },
             { text: "Science & Validity", href: "#" },
-            { text: "Latest Articles", href: "#" }
+            { text: "Blog", href: "/blog" }
           ]
         },
         legal: {
@@ -195,7 +195,7 @@ export const translations = {
     nav: {
       home: "Inicio",
       allTests: "Todos los Tests",
-      articles: "Artículos",
+      articles: "Blog",
       about: "Acerca de",
       takeTestNow: "Haz un Test Ahora",
       exploreByCategory: "Explorar por Categoría",
@@ -367,7 +367,7 @@ export const translations = {
           links: [
             { text: "Acerca de", href: "#" },
             { text: "Ciencia y Validez", href: "#" },
-            { text: "Últimos Artículos", href: "#" }
+            { text: "Blog", href: "/blog" }
           ]
         },
         legal: {
@@ -387,7 +387,7 @@ export const translations = {
     nav: {
       home: "Home",
       allTests: "Tutti i Test",
-      articles: "Articoli",
+      articles: "Blog",
       about: "Chi Siamo",
       takeTestNow: "Fai un Test Ora",
       exploreByCategory: "Esplora per Categoria",
@@ -559,7 +559,7 @@ export const translations = {
           links: [
             { text: "Chi Siamo", href: "#" },
             { text: "Scienza e Validità", href: "#" },
-            { text: "Ultimi Articoli", href: "#" }
+            { text: "Blog", href: "/blog" }
           ]
         },
         legal: {

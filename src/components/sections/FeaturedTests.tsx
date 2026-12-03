@@ -69,7 +69,7 @@ export const FeaturedTests: React.FC = () => {
                   return (
                     <Link
                       key={test.id}
-                      href={test.id === "big-five" ? "/test/big-five" : test.id === "adhd" ? "/test/adhd" : `#${test.slug}`}
+                      href={test.id === "big-five" ? "/test/big-five" : test.id === "adhd" ? "/test/adhd" : test.id === "attachment-style" ? "/test/attachment-style" : test.id === "anxiety-gad7" ? "/test/anxiety-gad7" : test.id === "love-language" ? "/test/love-language" : test.id === "dark-triad" ? "/test/dark-triad" : test.id === "depression" ? "/test/depression" : test.id === "stress" ? "/test/stress" : test.id === "iq" ? "/test/iq" : test.id === "career" ? "/test/career" : test.id === "self-esteem" ? "/test/self-esteem" : test.id === "emotional-intelligence" ? "/test/emotional-intelligence" : test.id === "communication" ? "/test/communication" : test.id === "resilience" ? "/test/resilience" : test.id === "creativity" ? "/test/creativity" : `#${test.slug}`}
                       className="group block px-5 py-4 hover:bg-white/5 transition-all duration-200"
                     >
                       <div className="flex items-start gap-3">

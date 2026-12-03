@@ -1,0 +1,26 @@
+{
+  "SELFESTEEM_ROSENBERG": {
+    "id": "SELFESTEEM_ROSENBERG",
+    "parentId": "cat_relationships",
+    "name": "Self-Esteem Test - Rosenberg Scale",
+    "nameBN": "সেলফ-এস্টিম পরীক্ষা - রোজেনবার্গ স্কেল",
+    "nameES": "Test de Autoestima - Escala de Rosenberg",
+    "nameIT": "Test dell'Autostima - Scala di Rosenberg",
+    "totalQuestions": 10,
+    "time": "3 minutes",
+    "source": "Rosenberg (1965)",
+    "description": "Assess your overall self-worth and confidence across life domains.",
+    "questions": [
+      { "id": "q1", "trait": "ESTEEM", "reverse": false, "textEN": "On the whole, I am satisfied with myself.", "textES": "En general, estoy satisfecho conmigo mismo.", "textIT": "Nel complesso, sono soddisfatto di me stesso.", "textBN": "সামগ্রিকভাবে, আমি নিজের প্রতি সন্তুষ্ট।" },
+      { "id": "q2", "trait": "ESTEEM", "reverse": false, "textEN": "At times I think I am no good at all.", "textES": "A veces pienso que no sirvo para nada.", "textIT": "A volte penso di non valere nulla.", "textBN": "কখনও কখনও মনে হয় আমি একেবারেই ভালো নই।" },
+      { "id": "q3", "trait": "ESTEEM", "reverse": false, "textEN": "I feel I have a number of good qualities.", "textES": "Siento que tengo varias cualidades buenas.", "textIT": "Sento di avere diverse buone qualità.", "textBN": "আমি মনে করি আমার অনেক ভালো গুণ আছে।" },
+      { "id": "q4", "trait": "ESTEEM", "reverse": false, "textEN": "I am able to do things as well as most other people.", "textES": "Puedo hacer cosas tan bien como la mayoría.", "textIT": "Riesco a fare le cose bene come la maggior parte delle persone.", "textBN": "আমি অন্যদের মতোই ভালো কাজ করতে পারি।" },
+      { "id": "q5", "trait": "ESTEEM", "reverse": false, "textEN": "I feel I do not have much to be proud of.", "textES": "Siento que no tengo mucho de qué enorgullecerme.", "textIT": "Sento di non avere molto di cui essere orgoglioso.", "textBN": "আমি মনে করি গর্ব করার মতো আমার কিছু নেই।" },
+      { "id": "q6", "trait": "ESTEEM", "reverse": false, "textEN": "I certainly feel useless at times.", "textES": "Ciertamente me siento inútil a veces.", "textIT": "Di certo a volte mi sento inutile.", "textBN": "কখনও কখনও আমি নিশ্চিতভাবে অপ্রয়োজনীয় বোধ করি।" },
+      { "id": "q7", "trait": "ESTEEM", "reverse": false, "textEN": "I feel that I am a person of worth, at least on an equal plane with others.", "textES": "Siento que soy una persona valiosa, al menos al mismo nivel que los demás.", "textIT": "Sento di essere una persona di valore, almeno allo stesso livello degli altri.", "textBN": "আমি মনে করি আমি মূল্যবান একজন মানুষ, অন্তত অন্যদের সমান।" },
+      { "id": "q8", "trait": "ESTEEM", "reverse": false, "textEN": "All in all, I tend to feel that I am a failure.", "textES": "En general, tiendo a sentir que soy un fracaso.", "textIT": "Nel complesso, tendo a sentirmi un fallito.", "textBN": "সামগ্রিকভাবে, আমি প্রায়ই মনে করি আমি ব্যর্থ।" },
+      { "id": "q9", "trait": "ESTEEM", "reverse": false, "textEN": "I take a positive attitude toward myself.", "textES": "Tengo una actitud positiva hacia mí mismo.", "textIT": "Ho un atteggiamento positivo verso me stesso.", "textBN": "আমি নিজের প্রতি ইতিবাচক দৃষ্টিভঙ্গি রাখি।" },
+      { "id": "q10", "trait": "ESTEEM", "reverse": false, "textEN": "On the whole, I am satisfied with the way I am.", "textES": "En general, estoy satisfecho con la forma en que soy.", "textIT": "Nel complesso, sono soddisfatto del modo in cui sono.", "textBN": "সামগ্রিকভাবে, আমি যেভাবে আছি তাতে সন্তুষ্ট।" }
+    ]
+  }
+}

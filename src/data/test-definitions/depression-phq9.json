@@ -1,0 +1,25 @@
+{
+  "DEPRESSION_PHQ9": {
+    "id": "DEPRESSION_PHQ9",
+    "parentId": "cat_careerWellness",
+    "name": "Depression Test - PHQ-9",
+    "nameBN": "ডিপ্রেশন পরীক্ষা - PHQ-9",
+    "nameES": "Test de Depresión - PHQ-9",
+    "nameIT": "Test della Depressione - PHQ-9",
+    "totalQuestions": 9,
+    "time": "3 minutes",
+    "source": "Kroenke, Spitzer and Williams (2001)",
+    "description": "A standard clinical screening instrument for depression severity used in healthcare worldwide.",
+    "questions": [
+      { "id": "q1", "trait": "PHQ", "reverse": false, "textEN": "Little interest or pleasure in doing things.", "textES": "Poco interés o placer por hacer cosas.", "textIT": "Poco interesse o piacere nel fare le cose.", "textBN": "কাজ করার প্রতি সামান্য আগ্রহ বা আনন্দ।" },
+      { "id": "q2", "trait": "PHQ", "reverse": false, "textEN": "Feeling down, depressed, or hopeless.", "textES": "Sentirse deprimido, triste o sin esperanzas.", "textIT": "Sentirsi giù, depresso o senza speranza.", "textBN": "মন খারাপ, বিষণ্ন বা হতাশ অনুভব করা।" },
+      { "id": "q3", "trait": "PHQ", "reverse": false, "textEN": "Trouble falling or staying asleep, or sleeping too much.", "textES": "Problemas para dormir o dormir demasiado.", "textIT": "Difficoltà ad addormentarsi o dormire troppo.", "textBN": "ঘুমাতে সমস্যা বা খুব বেশি ঘুমানো।" },
+      { "id": "q4", "trait": "PHQ", "reverse": false, "textEN": "Feeling tired or having little energy.", "textES": "Sentirse cansado o con poca energía.", "textIT": "Sentirsi stanco o con poca energia.", "textBN": "ক্লান্ত বা কম শক্তি অনুভব করা।" },
+      { "id": "q5", "trait": "PHQ", "reverse": false, "textEN": "Poor appetite or overeating.", "textES": "Poco apetito o comer en exceso.", "textIT": "Scarso appetito o mangiare troppo.", "textBN": "কম ক্ষুধা বা অতিরিক্ত খাওয়া।" },
+      { "id": "q6", "trait": "PHQ", "reverse": false, "textEN": "Feeling bad about yourself, or that you are a failure or have let yourself or your family down.", "textES": "Sentirse mal consigo mismo, o sentir que es un fracaso o ha decepcionado a su familia.", "textIT": "Sentirsi male con se stessi, o sentirsi un fallito o di aver deluso la famiglia.", "textBN": "নিজের সম্পর্কে খারাপ অনুভব করা, বা ব্যর্থ মনে করা।" },
+      { "id": "q7", "trait": "PHQ", "reverse": false, "textEN": "Trouble concentrating on things, such as reading the newspaper or watching television.", "textES": "Dificultad para concentrarse en cosas, como leer o ver televisión.", "textIT": "Difficoltà a concentrarsi su cose, come leggere o guardare la TV.", "textBN": "যেমন সংবাদপত্র পড়া বা টিভি দেখার মতো জিনিসে মনোযোগ দিতে সমস্যা।" },
+      { "id": "q8", "trait": "PHQ", "reverse": false, "textEN": "Moving or speaking so slowly that other people could have noticed, or the opposite, being so fidgety or restless that you have been moving around a lot more than usual.", "textES": "Mover o hablar tan lento que otros lo notan, o lo contrario, estar tan inquieto que se mueve mucho más de lo normal.", "textIT": "Muoversi o parlare così lentamente che gli altri se ne accorgono, o l'opposto, essere così irrequieti da muoversi molto più del solito.", "textBN": "এত ধীরে চলা বা বলা যে অন্যদের নজরে পড়ে, বা উল্টো খুব অস্থির থাকা।" },
+      { "id": "q9", "trait": "PHQ", "reverse": false, "textEN": "Thoughts that you would be better off dead or of hurting yourself in some way.", "textES": "Pensamientos de que estaría mejor muerto o de hacerse daño de alguna manera.", "textIT": "Pensieri che starebbe meglio morto o di farsi del male in qualche modo.", "textBN": "মৃত থাকলে ভালো হতো বা নিজেকে ক্ষতি করার চিন্তা।" }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "STRESS_PSS10": {
+    "id": "STRESS_PSS10",
+    "parentId": "cat_careerWellness",
+    "name": "Stress Test - Perceived Stress Scale (PSS-10)",
+    "nameBN": "স্ট্রেস পরীক্ষা - PSS-10",
+    "nameES": "Test de Estrés - PSS-10",
+    "nameIT": "Test dello Stress - PSS-10",
+    "totalQuestions": 10,
+    "time": "3 minutes",
+    "source": "Cohen, Kamarck and Mermelstein (1983)",
+    "description": "Measure your perceived stress levels and how you respond to pressure.",
+    "questions": [
+      { "id": "q1", "trait": "STRESS", "reverse": false, "textEN": "Been upset because of something that happened unexpectedly?", "textES": "¿Se ha sentido molesto por algo que ocurrió inesperadamente?", "textIT": "Si è sentito turbato per qualcosa accaduto inaspettatamente?", "textBN": "অপ্রত্যাশিত কিছু ঘটার কারণে মন খারাপ হয়েছে?" },
+      { "id": "q2", "trait": "STRESS", "reverse": false, "textEN": "Felt that you could not cope with the important things in your life?", "textES": "¿Ha sentido que no podía manejar las cosas importantes de su vida?", "textIT": "Ha sentito di non poter gestire le cose importanti della sua vita?", "textBN": "মনে হয়েছে আপনি জীবনের গুরুত্বপূর্ণ বিষয়গুলো সামলাতে পারছেন না?" },
+      { "id": "q3", "trait": "STRESS", "reverse": true, "textEN": "Felt confident about your ability to handle your personal problems?", "textES": "¿Se ha sentido seguro de su capacidad para manejar sus problemas personales?", "textIT": "Si è sentito sicuro della sua capacità di gestire i problemi personali?", "textBN": "নিজের ব্যক্তিগত সমস্যা সামলানোর ক্ষমতায় আত্মবিশ্বাসী বোধ করেছেন?" },
+      { "id": "q4", "trait": "STRESS", "reverse": true, "textEN": "Felt that things were going your way?", "textES": "¿Ha sentido que las cosas iban por buen camino?", "textIT": "Ha sentito che le cose andavano per il verso giusto?", "textBN": "মনে হয়েছে জিনিসগুলো আপনার ইচ্ছেমতো হচ্ছে?" },
+      { "id": "q5", "trait": "STRESS", "reverse": false, "textEN": "Found that you could not accomplish everything you needed to do?", "textES": "¿Ha encontrado que no podía hacer todo lo que necesitaba?", "textIT": "Ha scoperto di non riuscire a fare tutto ciò che doveva?", "textBN": "দেখেছেন আপনি যা করা দরকার সব করতে পারছেন না?" },
+      { "id": "q6", "trait": "STRESS", "reverse": false, "textEN": "Been irritable or angry?", "textES": "¿Se ha sentido irritable o enojado?", "textIT": "Si è sentito irritabile o arrabbiato?", "textBN": "বিরক্ত বা রাগী হয়েছেন?" },
+      { "id": "q7", "trait": "STRESS", "reverse": true, "textEN": "Felt that you were on top of things?", "textES": "¿Ha sentido que tenía todo bajo control?", "textIT": "Ha sentito di avere tutto sotto controllo?", "textBN": "মনে হয়েছে সবকিছু আপনি সামলে নিতে পেরেছেন?" },
+      { "id": "q8", "trait": "STRESS", "reverse": false, "textEN": "Been anxious or worried?", "textES": "¿Se ha sentido ansioso o preocupado?", "textIT": "Si è sentito ansioso o preoccupato?", "textBN": "উদ্বিগ্ন বা চিন্তিত হয়েছেন?" },
+      { "id": "q9", "trait": "STRESS", "reverse": true, "textEN": "Felt things were going well?", "textES": "¿Ha sentido que las cosas iban bien?", "textIT": "Ha sentito che le cose andavano bene?", "textBN": "মনে হয়েছে জিনিসগুলো ভালো চলছে?" },
+      { "id": "q10", "trait": "STRESS", "reverse": false, "textEN": "Felt difficulties were piling up so high that you could not overcome them?", "textES": "¿Ha sentido que las dificultades se acumulaban tanto que no podía superarlas?", "textIT": "Ha sentito che le difficoltà si accumulavano tanto da non poterle superare?", "textBN": "মনে হয়েছে সমস্যাগুলো এত জমে গেছে যে সামলানো যাচ্ছে না?" }
+    ]
+  }
+}

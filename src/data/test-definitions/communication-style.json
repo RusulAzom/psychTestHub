@@ -1,0 +1,41 @@
+{
+  "COMMUNICATION_STYLE": {
+    "id": "COMMUNICATION_STYLE",
+    "parentId": "cat_relationships",
+    "name": "Communication Style Test",
+    "nameBN": "কমিউনিকেশন স্টাইল পরীক্ষা",
+    "nameES": "Test de Estilo de Comunicación",
+    "nameIT": "Test dello Stile di Comunicazione",
+    "totalQuestions": 25,
+    "time": "5 minutes",
+    "source": "Social Patterns Model",
+    "description": "Understand how you express ideas, listen, and resolve conflict in relationships.",
+    "questions": [
+      { "id": "q1", "trait": "EXPRESS", "reverse": false, "textEN": "I clearly state what I think.", "textES": "Expreso claramente lo que pienso.", "textIT": "Esprimo chiaramente ciò che penso.", "textBN": "আমি স্পষ্টভাবে যা ভাবি তা বলি।" },
+      { "id": "q2", "trait": "LISTEN", "reverse": false, "textEN": "I let others finish before speaking.", "textES": "Dejo que otros terminen antes de hablar.", "textIT": "Lascio che gli altri finiscano prima di parlare.", "textBN": "আমি অন্যদের শেষ করতে দিই তারপর বলি।" },
+      { "id": "q3", "trait": "RESOLVE", "reverse": false, "textEN": "I look for win-win solutions.", "textES": "Busco soluciones en las que todos ganen.", "textIT": "Cerco soluzioni vantaggiose per tutti.", "textBN": "আমি সবার উপকারী সমাধান খুঁজি।" },
+      { "id": "q4", "trait": "ADAPT", "reverse": false, "textEN": "I adjust my style to my audience.", "textES": "Adapto mi estilo a mi audiencia.", "textIT": "Adatto il mio stile al pubblico.", "textBN": "আমি আমার শ্রোতার সাথে আমার ধরন বদলাই।" },
+      { "id": "q5", "trait": "EXPRESS", "reverse": false, "textEN": "I use examples to explain ideas.", "textES": "Uso ejemplos para explicar ideas.", "textIT": "Uso esempi per spiegare le idee.", "textBN": "আমি ধারণা ব্যাখ্যা করতে উদাহরণ ব্যবহার করি।" },
+      { "id": "q6", "trait": "LISTEN", "reverse": false, "textEN": "I ask follow-up questions.", "textES": "Hago preguntas de seguimiento.", "textIT": "Faccio domande di approfondimento.", "textBN": "আমি অনুসরণ প্রশ্ন করি।" },
+      { "id": "q7", "trait": "RESOLVE", "reverse": false, "textEN": "I stay calm during disagreements.", "textES": "Me mantengo calmado durante desacuerdos.", "textIT": "Rimango calmo durante i disaccordi.", "textBN": "মতভেদের সময় আমি শান্ত থাকি।" },
+      { "id": "q8", "trait": "ADAPT", "reverse": false, "textEN": "I read the room before speaking.", "textES": "Leo el ambiente antes de hablar.", "textIT": "Leggo la stanza prima di parlare.", "textBN": "বলার আগে আমি পরিবেশ বুঝি।" },
+      { "id": "q9", "trait": "EXPRESS", "reverse": false, "textEN": "I am direct but respectful.", "textES": "Soy directo pero respetuoso.", "textIT": "Sono diretto ma rispettoso.", "textBN": "আমি সরল কিন্তু শ্রদ্ধাশীল।" },
+      { "id": "q10", "trait": "LISTEN", "reverse": false, "textEN": "I summarize what I heard.", "textES": "Resumo lo que escuché.", "textIT": "Riassumo ciò che ho sentito.", "textBN": "আমি যা শুনেছি তা সংক্ষেপে বলি।" },
+      { "id": "q11", "trait": "RESOLVE", "reverse": false, "textEN": "I focus on the issue, not the person.", "textES": "Me enfoco en el problema, no en la persona.", "textIT": "Mi concentro sul problema, non sulla persona.", "textBN": "আমি সমস্যায় মনোযোগ দিই, মানুষে নয়।" },
+      { "id": "q12", "trait": "ADAPT", "reverse": false, "textEN": "I change tone for different people.", "textES": "Cambio el tono para diferentes personas.", "textIT": "Cambio tono per persone diverse.", "textBN": "আমি বিভিন্ন মানুষের জন্য স্বর বদলাই।" },
+      { "id": "q13", "trait": "EXPRESS", "reverse": false, "textEN": "I organize my thoughts before speaking.", "textES": "Organizo mis pensamientos antes de hablar.", "textIT": "Organizzo i pensieri prima di parlare.", "textBN": "বলার আগে আমি আমার চিন্তা গুছাই।" },
+      { "id": "q14", "trait": "LISTEN", "reverse": false, "textEN": "I notice nonverbal cues.", "textES": "Noto señales no verbales.", "textIT": "Noto segnali non verbali.", "textBN": "আমি অমৌখিক সংকেত লক্ষ করি।" },
+      { "id": "q15", "trait": "RESOLVE", "reverse": false, "textEN": "I apologize when I am wrong.", "textES": "Me disculpo cuando me equivoco.", "textIT": "Mi scuso quando sbaglio.", "textBN": "আমি ভুল করলে ক্ষমা চাই।" },
+      { "id": "q16", "trait": "ADAPT", "reverse": false, "textEN": "I mirror others' energy.", "textES": "Reflejo la energía de otros.", "textIT": "Rifletto l'energia degli altri.", "textBN": "আমি অন্যদের শক্তি প্রতিফলিত করি।" },
+      { "id": "q17", "trait": "EXPRESS", "reverse": false, "textEN": "I avoid vague language.", "textES": "Evito el lenguaje vago.", "textIT": "Evito il linguaggio vago.", "textBN": "আমি অস্পষ্ট ভাষা এড়াই।" },
+      { "id": "q18", "trait": "LISTEN", "reverse": false, "textEN": "I withhold judgment while listening.", "textES": "No juzgo mientras escucho.", "textIT": "Non giudico mentre ascolto.", "textBN": "শোনার সময় আমি বিচার করি না।" },
+      { "id": "q19", "trait": "RESOLVE", "reverse": false, "textEN": "I propose compromises.", "textES": "Propongo compromisos.", "textIT": "Propongo compromessi.", "textBN": "আমি আপসের প্রস্তাব দিই।" },
+      { "id": "q20", "trait": "ADAPT", "reverse": false, "textEN": "I adjust to cultural differences.", "textES": "Me adapto a diferencias culturales.", "textIT": "Mi adatto alle differenze culturali.", "textBN": "আমি সাংস্কৃতিক পার্থক্যে মানিয়ে নিই।" },
+      { "id": "q21", "trait": "EXPRESS", "reverse": false, "textEN": "I confirm understanding.", "textES": "Confirmo comprensión.", "textIT": "Confermo la comprensione.", "textBN": "আমি বোঝা নিশ্চিত করি।" },
+      { "id": "q22", "trait": "LISTEN", "reverse": false, "textEN": "I give full attention.", "textES": "Doy atención completa.", "textIT": "Do piena attenzione.", "textBN": "আমি পূর্ণ মনোযোগ দিই।" },
+      { "id": "q23", "trait": "RESOLVE", "reverse": false, "textEN": "I seek common ground.", "textES": "Busco terreno común.", "textIT": "Cerco un terreno comune.", "textBN": "আমি সাধারণ ভিত্তি খুঁজি।" },
+      { "id": "q24", "trait": "ADAPT", "reverse": false, "textEN": "I pick the right moment.", "textES": "Elijo el momento adecuado.", "textIT": "Scelgo il momento giusto.", "textBN": "আমি সঠিক সময় বেছে নিই।" },
+      { "id": "q25", "trait": "EXPRESS", "reverse": false, "textEN": "I invite feedback.", "textES": "Invito a dar retroalimentación.", "textIT": "Invito a dare feedback.", "textBN": "আমি মতামতের আমন্ত্রণ জানাই।" }
+    ]
+  }
+}
